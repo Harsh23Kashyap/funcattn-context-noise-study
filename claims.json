@@ -1,0 +1,296 @@
+{
+ "package": "study-004",
+ "written": "2026-12-01, stage 12 (Writer)",
+ "run_of_record": "results/extension/ (extension run 1), validated in results/extension-validation.json and rerun in results/rerun-1/ (results/rerun.json, matched)",
+ "note": "Rules for using these claims are in CLAIMS.md. C1 never appears without C2 and C20; C14 to C17 never appear without C18.",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At noise of standard deviation 0.1 on 20 context points, Intention's mean squared error was 1.52 times FuncAttn's (95% interval 1.46 to 1.59, 2,000 episodes), a tie under the factor-of-2 margin fixed before the run.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/primary/ratio",
+    "results/extension/analysis.json#/primary/ci95",
+    "results/extension/analysis.json#/primary/category",
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/extension-validation.json#/recomputed/primary_ci95",
+    "results/rerun.json#/matched",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": ["0.1", "20", "1.52", "95%", "1.46", "1.59", "2,000", "2"]
+  },
+  {
+   "id": "C2",
+   "text": "Both pre-registered targets were missed: pooling predicted an interval above 2 and amplification an interval below 1/2.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/H1_target_met",
+    "results/extension-validation.json#/recomputed/H2_target_met",
+    "PROTOCOL.md#Primary endpoint"
+   ],
+   "display_values": ["2", "1/2"]
+  },
+  {
+   "id": "C3",
+   "text": "Without noise, on the same 2,000 episodes, the ratio was 13.9 (95% interval 13.4 to 14.4).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells/K=20 sigma=0.0/ratio",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["2,000", "13.9", "95%", "13.4", "14.4"]
+  },
+  {
+   "id": "C4",
+   "text": "FuncAttn still had the lower error in 1,378 of the 1,799 episodes where the two models differed by more than 0.05 in log10 (two-sided sign test p = 2.2e-118).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells/K=20 sigma=0.1/sign_test",
+    "results/extension-validation.json#/recomputed/S5_primary"
+   ],
+   "display_values": ["1,378", "1,799", "0.05", "log10", "2.2e-118"]
+  },
+  {
+   "id": "C5",
+   "text": "Mechanism verdict: mixed. Intention's Jacobian noise gain was 1.13 to 1.36 times FuncAttn's, and the log-log slopes over K were -1.09 for FuncAttn and -1.16 for Intention, so neither pooling nor amplification was supported.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/mechanism/verdict",
+    "results/extension/analysis.json#/noise_gain/FuncAttn",
+    "results/extension/analysis.json#/noise_gain/Intention",
+    "results/extension-validation.json#/recomputed/S2_mean_gain",
+    "results/extension-validation.json#/recomputed/S2_loglog_slope"
+   ],
+   "display_values": ["1.13", "1.36", "-1.09", "-1.16"]
+  },
+  {
+   "id": "C6",
+   "text": "The noise term followed the measured gains: the curvature of mean error in sigma over the Jacobian gain was 0.91 to 1.03 in 12 of 12 model and K pairs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/curvature_over_jacobian"
+   ],
+   "display_values": ["0.91", "1.03", "12", "12"]
+  },
+  {
+   "id": "C7",
+   "text": "At noise 0.3 with 20 context points, the ratio was 1.18 (95% interval 1.13 to 1.23), close to the gain ratio of 1.13.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells/K=20 sigma=0.3/ratio",
+    "results/extension/analysis.json#/noise_gain/FuncAttn/mean_gain",
+    "results/extension/analysis.json#/noise_gain/Intention/mean_gain"
+   ],
+   "display_values": ["0.3", "20", "1.18", "95%", "1.13", "1.23", "1.13"]
+  },
+  {
+   "id": "C8",
+   "text": "Across 20 combinations of K and noise level, FuncAttn's advantage persisted in 15, tied in 5 and reversed in none.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/S1_category_counts",
+    "results/extension/analysis.json#/cells"
+   ],
+   "display_values": ["20", "15", "5"]
+  },
+  {
+   "id": "C9",
+   "text": "The ordering FuncAttn, Intention, Attention, Transolver held in 20 of 20 cells.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/S3_cells_with_paper_order",
+    "results/extension/analysis.json#/cells"
+   ],
+   "display_values": ["20", "20"]
+  },
+  {
+   "id": "C10",
+   "text": "At noise 0.1 with 20 context points, FuncAttn's mean error was 1.95 times that of least squares on sin(x) and cos(x), which knows the task family exactly.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells/K=20 sigma=0.1/ratio_to_family_ols/FuncAttn"
+   ],
+   "display_values": ["0.1", "20", "1.95"]
+  },
+  {
+   "id": "C11",
+   "text": "A validator written separately from the producer code passed 23 of 23 checks and rejected 11 of 11 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": ["23", "23", "11", "11"]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun in a fresh environment reproduced 200,000 of 200,000 per-episode values bit for bit; it reused the sealed checkpoints and did not retrain.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/diagnostics/per_episode_values_bit_identical",
+    "results/rerun.json#/environment"
+   ],
+   "display_values": ["200,000", "200,000"]
+  },
+  {
+   "id": "C13",
+   "text": "The protocol, code and checkpoints were sealed before any model was evaluated on noisy context.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/freeze.json",
+    "results/exposure-ledger.md",
+    "PROTOCOL.md#Status at registration"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "With the authors' released code trained once at seed 0, FuncAttn's noise-free error at 20 context points was 12.6 times lower than Intention's, against about 45 in the paper's figure.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-dev/verdict.json#/T2_headline/checks/2/value",
+    "BASELINE_FIDELITY.md#Reported",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": ["0", "20", "12.6", "45"]
+  },
+  {
+   "id": "C15",
+   "text": "Our softmax-attention baseline had 3.9 to 10 times lower error than the paper's curve from 10 context points on, so its gap to FuncAttn at 40 points was 30 times rather than up to three orders of magnitude.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-dev/verdict.json#/T3_magnitude/points",
+    "results/baseline-dev/verdict.json#/T2_headline/checks/0/value",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": ["3.9", "10", "10", "40", "30"]
+  },
+  {
+   "id": "C16",
+   "text": "On our run FuncAttn with five observations did not beat attention with forty (mean squared error 5.43e-3 against 1.68e-3).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-dev/verdict.json#/T2_headline/checks/3",
+    "results/baseline-dev/eval-paper.json",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": ["5.43e-3", "1.68e-3"]
+  },
+  {
+   "id": "C17",
+   "text": "Transolver matched the paper's curve within 8% at every K.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-dev/verdict.json#/T3_magnitude/points",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": ["8%"]
+  },
+  {
+   "id": "C18",
+   "text": "We read the baseline gaps as differences in setup: one training seed, a CPU run in float32, and the released code's layer widths where the paper's Table 8 lists others.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Ours",
+    "BASELINE_FIDELITY.md#Verdict",
+    "results/baseline-dev/run-record.json"
+   ],
+   "display_values": ["8"]
+  },
+  {
+   "id": "C19",
+   "text": "Intention's float32 per-episode error is not exactly quadratic in the noise level (median deviation 9.2e-5 to 5.0e-4 of the episode's largest error); its cell means are consistent with the gain.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/quadratic_identity_intention",
+    "results/extension-validation.json#/recomputed/curvature_over_jacobian",
+    "results/extension-validation.json#/threshold_revisions"
+   ],
+   "display_values": ["9.2e-5", "5.0e-4"]
+  },
+  {
+   "id": "C20",
+   "text": "Seed replication at two more training seeds has not been run, so the interval covers task and noise sampling but not training-seed variation.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Secondary measures",
+    "results/RUNS.md",
+    "LOCAL_STATUS.json"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C21",
+   "text": "We evaluated the authors' four seed-0 models on 2,000 synthetic sine tasks per K, for K = 5, 10, 20 and 40, with Gaussian noise of standard deviation 0, 0.01, 0.03, 0.1 and 0.3 on the context values.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval/meta.json#/episodes",
+    "results/extension/eval/meta.json#/K_grid",
+    "results/extension/eval/meta.json#/sigmas",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["2,000", "5", "10", "20", "40", "0", "0.01", "0.03", "0.1", "0.3"]
+  },
+  {
+   "id": "C22",
+   "text": "Intention, the control, had mean squared error 3.070e-3 against FuncAttn's 2.015e-3 in that cell; without noise the values were 8.57e-4 and 6.19e-5.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells/K=20 sigma=0.1/mean_mse",
+    "results/extension/analysis.json#/cells/K=20 sigma=0.0/mean_mse"
+   ],
+   "display_values": ["3.070e-3", "2.015e-3", "8.57e-4", "6.19e-5"]
+  },
+  {
+   "id": "C23",
+   "text": "Saved example, picked by position and not by outcome: task 0 of the 2,000 at 20 context points, the curve 1.40 sin(x - 2.34). On this task FuncAttn's mean squared error at noise 0, 0.01, 0.03, 0.1 and 0.3 was 1.34e-5, 2.75e-5, 9.28e-5, 7.11e-4 and 5.82e-3, and Intention's was 2.07e-4, 2.29e-4, 3.08e-4, 9.56e-4 and 5.79e-3.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval/per-episode.json.gz",
+    "results/extension/eval/meta.json#/episode_sha256/20",
+    "results/rerun.json#/matched",
+    "website/build/cohort-extract.json#/saved",
+    "website/build/site_claims.py"
+   ],
+   "display_values": ["0", "2,000", "20", "1.40", "2.34", "0", "0.01", "0.03", "0.1", "0.3", "1.34e-5", "2.75e-5", "9.28e-5", "7.11e-4", "5.82e-3", "2.07e-4", "2.29e-4", "3.08e-4", "9.56e-4", "5.79e-3"]
+  },
+  {
+   "id": "C24",
+   "text": "The case bench holds all 8,000 evaluation tasks, 2,000 at each of K = 5, 10, 20 and 40: each task's mean squared error for five methods at five noise levels (200,000 values from the run of record, rounded to 3 significant figures for display and 4 in the export) and its amplitude and phase, regenerated from the protocol's Data section with a sha256 that matched the run's record at 4 of 4 K. Its export lists every value, and website/tools/check_case_export.py compares each one with the per-episode file.",
+   "label": "locally QA checked",
+   "evidence": [
+    "results/extension/eval/per-episode.json.gz",
+    "results/extension/eval/meta.json#/episode_sha256",
+    "website/build/extract_cohort.py",
+    "website/build/project_data.py",
+    "website/build/check_projection.py",
+    "website/tools/check_case_export.py"
+   ],
+   "display_values": ["8,000", "2,000", "5", "10", "20", "40", "200,000", "3", "4", "4", "4"]
+  },
+  {
+   "id": "C25",
+   "text": "Ratio of Intention's mean squared error to FuncAttn's, with its 95% interval and category, in each of the 20 combinations of K and noise level: K = 5, noise 0: 38.4 (24.8 to 65.8), persists; K = 5, noise 0.01: 37.8 (24.6 to 64.1), persists; K = 5, noise 0.03: 33.5 (22.7 to 52.7), persists; K = 5, noise 0.1: 15 (12 to 18.9), persists; K = 5, noise 0.3: 3.63 (3.18 to 4.14), persists; K = 10, noise 0: 38.5 (25.4 to 55.7), persists; K = 10, noise 0.01: 30.9 (21.3 to 43), persists; K = 10, noise 0.03: 12.9 (10.3 to 15.9), persists; K = 10, noise 0.1: 2.67 (2.37 to 3.04), persists; K = 10, noise 0.3: 1.33 (1.25 to 1.41), tie; K = 20, noise 0: 13.9 (13.4 to 14.4), persists; K = 20, noise 0.01: 10.7 (10.3 to 11.1), persists; K = 20, noise 0.03: 4.41 (4.21 to 4.62), persists; K = 20, noise 0.1: 1.52 (1.46 to 1.59), tie; K = 20, noise 0.3: 1.18 (1.13 to 1.23), tie; K = 40, noise 0: 9 (8.87 to 9.14), persists; K = 40, noise 0.01: 7.91 (7.76 to 8.07), persists; K = 40, noise 0.03: 4.39 (4.24 to 4.54), persists; K = 40, noise 0.1: 1.63 (1.57 to 1.7), tie; K = 40, noise 0.3: 1.23 (1.19 to 1.28), tie.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells",
+    "results/extension-validation.json#/recomputed",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["95%", "20", "5", "0", "38.4", "24.8", "65.8", "5", "0.01", "37.8", "24.6", "64.1", "5", "0.03", "33.5", "22.7", "52.7", "5", "0.1", "15", "12", "18.9", "5", "0.3", "3.63", "3.18", "4.14", "10", "0", "38.5", "25.4", "55.7", "10", "0.01", "30.9", "21.3", "43", "10", "0.03", "12.9", "10.3", "15.9", "10", "0.1", "2.67", "2.37", "3.04", "10", "0.3", "1.33", "1.25", "1.41", "20", "0", "13.9", "13.4", "14.4", "20", "0.01", "10.7", "10.3", "11.1", "20", "0.03", "4.41", "4.21", "4.62", "20", "0.1", "1.52", "1.46", "1.59", "20", "0.3", "1.18", "1.13", "1.23", "40", "0", "9", "8.87", "9.14", "40", "0.01", "7.91", "7.76", "8.07", "40", "0.03", "4.39", "4.24", "4.54", "40", "0.1", "1.63", "1.57", "1.7", "40", "0.3", "1.23", "1.19", "1.28"]
+  },
+  {
+   "id": "C26",
+   "text": "At 20 context points, mean squared error over the 2,000 tasks at noise 0, 0.01, 0.03, 0.1 and 0.3 was 6.19e-5, 8.23e-5, 2.40e-4, 2.02e-3 and 1.76e-2 for FuncAttn, and 8.57e-4, 8.80e-4, 1.06e-3, 3.07e-3 and 2.07e-2 for Intention.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/analysis.json#/cells",
+    "results/extension-validation.json#/recomputed",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["20", "2,000", "0", "0.01", "0.03", "0.1", "0.3", "6.19e-5", "8.23e-5", "2.40e-4", "2.02e-3", "1.76e-2", "8.57e-4", "8.80e-4", "1.06e-3", "3.07e-3", "2.07e-2"]
+  }
+ ]
+}

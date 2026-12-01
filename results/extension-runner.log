@@ -1,0 +1,26 @@
+start 2026-12-01T08:45:59+0530
+{"train_seed": 0, "methods": ["Attention", "Intention", "Transolver", "FuncAttn"], "seconds": 303.2}
+
+
+{
+ "cell": "K=20 sigma=0.1",
+ "numerator": "Intention",
+ "denominator": "FuncAttn",
+ "ratio": 1.5232718686060174,
+ "ci95": [
+  1.4599327961346442,
+  1.5900090984149073
+ ],
+ "category": "tie (within a factor of 2)",
+ "nonfinite_fraction": 0.0,
+ "outcome": "tie (within a factor of 2)"
+}
+{
+ "rule": "pooling if slope(FuncAttn) < slope(Intention) - 0.5 and g(FuncAttn) < g(Intention) at K = 20; amplification if g(FuncAttn) > g(Intention) at every K; otherwise mixed; mixed whenever the linearity error of either model exceeds the limit",
+ "worst_linearity_error": 9.067894690126446e-12,
+ "verdict": "mixed"
+}
+
+
+runner exit=0
+end 2026-12-01T08:51:15+0530

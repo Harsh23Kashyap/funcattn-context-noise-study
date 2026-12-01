@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>FuncAttn's lead when the context values carry noise</title>
+  <meta name="description" content="An independent check of whether Functional Attention's lead over Intention on the paper's few-shot sine task holds when Gaussian noise is added to the context values.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <p class="site-line">An independent study of one result in <span class="nowrap">Functional Attention</span> (Xiao, Gao, Weber, Yang and Cremers, ICML 2026)</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="app">
+      <section class="first" aria-labelledby="title">
+        <div class="lead-col">
+          <h1 id="title">Does FuncAttn keep its lead when the context values carry noise?</h1>
+          <p class="question">In the paper's few-shot sine task a model reads K points of a curve and predicts the whole curve. We added Gaussian noise to the values of those points and asked whether FuncAttn's advantage over Intention, the strongest baseline in the paper's Figure 2, survives.</p>
+          <h2 class="kicker" id="primary">Primary result at noise 0.1 on 20 context points</h2>
+          <p class="claim"><span data-claim="C1"></span> <span class="cid">C1</span></p>
+          <p class="claim"><span data-claim="C2"></span> <span class="cid">C2</span></p>
+          <p class="claim"><span data-claim="C4"></span> <span class="cid">C4</span></p>
+          <p class="claim note"><span data-claim="C20"></span> <span class="cid">C20</span></p>
+          <h2 class="kicker" id="control">Control: Intention at 20 context points, with and without noise</h2>
+          <p class="claim"><span data-claim="C22"></span> <span class="cid">C22</span></p>
+          <p class="claim"><span data-claim="C3"></span> <span class="cid">C3</span></p>
+        </div>
+        <div class="figure-col">
+          <figure class="panel saved" aria-labelledby="saved-title">
+            <h2 id="saved-title" class="fig-title">Saved task 0 at 20 context points, at each noise level</h2>
+            <p class="fig-note"><span data-claim="C23"></span> <span class="cid">C23</span></p>
+            <div class="plot-box">
+              <div id="saved-plot" class="plot" role="img" aria-label="The saved task's true curve with its 20 context points and the noise added to each"></div>
+              <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+            </div>
+            <div id="error" class="error" hidden>
+              <p>The saved results could not be loaded, so the figures, the tables and the case bench are empty. The text on this page does not depend on them.</p>
+              <button id="retry" type="button" class="btn">Retry</button>
+            </div>
+            <ul class="key" aria-label="Key">
+              <li><svg viewBox="0 0 28 12" aria-hidden="true" class="key-mark"><path d="M1 6 H27" class="k-true"/></svg>True curve</li>
+              <li><svg viewBox="0 0 28 16" aria-hidden="true" class="key-mark"><circle cx="8" cy="12" r="3.2" class="k-ring"/><path d="M8 9 V3" class="k-stem"/><circle cx="8" cy="3" r="1.8" class="k-dot"/></svg>Context point and the value read under noise</li>
+            </ul>
+            <div class="levels" role="group" aria-label="Noise level shown">
+              <button type="button" class="chip" data-level="0" aria-pressed="false">Noise 0</button>
+              <button type="button" class="chip" data-level="1" aria-pressed="false">0.01</button>
+              <button type="button" class="chip" data-level="2" aria-pressed="false">0.03</button>
+              <button type="button" class="chip" data-level="3" aria-pressed="true">0.1</button>
+              <button type="button" class="chip" data-level="4" aria-pressed="false">0.3</button>
+            </div>
+            <p id="readout" class="readout" aria-live="polite"></p>
+            <div class="playback" id="playback">
+              <button type="button" class="btn" id="play">Play the noise levels</button>
+              <button type="button" class="btn quiet" id="pause" disabled>Pause</button>
+              <button type="button" class="btn quiet" id="reset">Reset</button>
+              <span id="playstate" class="playstate">Not started</span>
+            </div>
+            <p class="actions"><a class="btn primary" href="#bench" id="open-bench">Open the case bench</a></p>
+          </figure>
+          <figure class="panel gap" aria-labelledby="gap-title">
+            <h2 id="gap-title" class="fig-title">Mean error at 20 context points, noise 0 to 0.3</h2>
+            <div id="gap-chart" class="plot" role="img" aria-label="Mean squared error of FuncAttn and Intention at each noise level, on a log scale; the gap between them closes as noise grows"></div>
+            <p class="fig-note">Brackets: Intention over FuncAttn, from <span class="cid">C3</span>, <span class="cid">C1</span> and <span class="cid">C7</span>. The five levels are evenly spaced, not to scale. The ten means are in the table under our study (<span class="cid">C26</span>).</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="did" aria-labelledby="did-title">
+        <h2 id="did-title">What this study did</h2>
+        <div class="stack-grid">
+          <div class="did-item">
+            <h3>Reproduced, without noise</h3>
+            <p>We trained the authors' released code for FuncAttn and its three baselines once, at seed 0, and scored them with the paper's own protocol for Figure 2.</p>
+          </div>
+          <div class="did-item">
+            <h3>Extended and measured</h3>
+            <p><span data-claim="C21"></span> <span class="cid">C21</span></p>
+          </div>
+          <div class="did-item">
+            <h3>The case bench</h3>
+            <p>Pick any evaluation task, see its curve and every method's error at every noise level, compare two methods and export a record that a script checks against the run's raw file.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="half" aria-labelledby="paper-title">
+        <p class="half-label">The paper</p>
+        <h2 id="paper-title">Functional Attention, as published</h2>
+        <h3>What it set out to do</h3>
+        <p class="prose">Softmax attention computes an affinity between every pair of tokens. The paper argues that when the tokens are samples of a function, such as points on a curve or a field on a mesh, what matters is the linear operator that attention induces between function spaces. Functional Attention, FuncAttn for short, estimates that operator directly, as a small matrix between learned bases, in the spirit of functional maps, at a cost linear in the number of points. The paper tests it on PDE benchmarks, RNA segmentation and few-shot regression of sine curves. We studied the last of these.</p>
+        <h3>The method in plain terms</h3>
+        <p class="prose">A FuncAttn layer projects queries, keys and values onto a few soft basis functions learned from the inputs, solves a ridge-regularized least-squares problem for the matrix that maps the key coefficients to the query coefficients, and applies that matrix to the value coefficients. Where softmax attention averages values through normalized affinities, FuncAttn regresses coefficients by least squares. Intention, the closest baseline, is kernel ridge regression on learned features; the paper shows that FuncAttn reduces to it with a full orthonormal basis.</p>
+        <p class="prose">In the sine task each episode is one curve A sin(x - phase). The model reads K points of it and predicts the curve at every scored point with no gradient update, and the score is the mean squared error over those points, averaged over tasks.</p>
+        <h3>How close we came without noise, one training seed</h3>
+        <p class="prose">As in the paper, FuncAttn had the lowest error and Intention the next lowest at every K from 10 to 40, and Transolver matched the paper's curve. FuncAttn's lead over Intention and over softmax attention was smaller on our run than in the paper's figure, which we read as differences in setup. The numbers are in the disclosure below.</p>
+        <details class="disclosure">
+          <summary><h3>What we reproduced: the noise-free benchmark, one training seed</h3></summary>
+          <div class="disclosure-body">
+            <p class="prose">We ran the authors' released code at seed 0 on a laptop CPU and scored the four models with the paper's script for Figure 2. The paper reports this result as a plot with no error bars and no seed count, so its values were read from the figure's vector source.</p>
+            <p class="claim"><span data-claim="C14"></span> <span class="cid">C14</span></p>
+            <p class="claim"><span data-claim="C15"></span> <span class="cid">C15</span></p>
+            <p class="claim"><span data-claim="C16"></span> <span class="cid">C16</span></p>
+            <p class="claim"><span data-claim="C17"></span> <span class="cid">C17</span></p>
+            <p class="claim"><span data-claim="C18"></span> <span class="cid">C18</span></p>
+            <p class="prose">The noise test compares only FuncAttn and Intention, and that pair passed its ordering and size checks on our run. Its noise-free margin is smaller on our checkpoints than in the figure, so checkpoints closer to the paper's could keep a larger margin under noise. We did not test that.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="half ours" aria-labelledby="ours-title">
+        <p class="half-label">Our study</p>
+        <h2 id="ours-title">Gaussian noise on the context values</h2>
+        <details class="disclosure">
+          <summary><h3>Setup: four values of K, five noise levels, 2,000 tasks each</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C21"></span> <span class="cid">C21</span></p>
+            <p class="prose">Each task keeps one noise draw per context point, reused at every level and for every model, so the models are compared on the same tasks and the same noise. The noise moves only the values the model reads; the score is always taken against the true curve.</p>
+            <p class="claim"><span data-claim="C13"></span> <span class="cid">C13</span></p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Mean error at 20 context points, noise 0 to 0.3</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C26"></span> <span class="cid">C26</span></p>
+            <p class="scroll-hint" hidden>Scroll sideways to see every column</p>
+            <div class="scroll-region" role="region" aria-labelledby="means-caption" tabindex="0">
+              <table class="data" id="means-table">
+                <caption id="means-caption">Mean squared error over the 2,000 tasks at 20 context points (C26)</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Noise 0</th><th scope="col">0.01</th><th scope="col">0.03</th><th scope="col">0.1</th><th scope="col">0.3</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="claim"><span data-claim="C7"></span> <span class="cid">C7</span></p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>All 20 combinations of K and noise level</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C8"></span> <span class="cid">C8</span></p>
+            <p class="claim"><span data-claim="C9"></span> <span class="cid">C9</span></p>
+            <p class="scroll-hint" hidden>Scroll sideways to see every column</p>
+            <div class="scroll-region" role="region" aria-labelledby="cells-caption" tabindex="0">
+              <table class="data" id="cells-table">
+                <caption id="cells-caption">Intention over FuncAttn, mean squared error ratio with its 95% interval (C25); a tie is within the factor-of-2 margin</caption>
+                <thead><tr><th scope="col">K</th><th scope="col">Noise 0</th><th scope="col">0.01</th><th scope="col">0.03</th><th scope="col">0.1</th><th scope="col">0.3</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Against least squares on the true task family, noise 0.1, 20 context points</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C10"></span> <span class="cid">C10</span></p>
+            <p class="prose">That estimator knows the two-parameter family exactly, so it marks the floor. Intention is the control.</p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Mechanism: how much noise each readout passes on, across K</h3></summary>
+          <div class="disclosure-body">
+            <p class="prose">For fixed context positions, FuncAttn and Intention as implemented are linear in the context values. For such a model the expected error is the noise-free error plus the noise variance times a gain: the squared Frobenius norm of the Jacobian of the predictions with respect to the context values, divided by the number of predictions. Pooling (H1) predicted that FuncAttn's gain would fall faster with K than Intention's. Amplification (H2) predicted a larger gain for FuncAttn at every K.</p>
+            <p class="claim"><span data-claim="C5"></span> <span class="cid">C5</span></p>
+            <p class="claim"><span data-claim="C6"></span> <span class="cid">C6</span></p>
+            <p class="claim"><span data-claim="C19"></span> <span class="cid">C19</span></p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Checks on the noise result</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C11"></span> <span class="cid">C11</span></p>
+            <p class="claim"><span data-claim="C12"></span> <span class="cid">C12</span></p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Not run: seed replication</h3></summary>
+          <div class="disclosure-body">
+            <p class="claim"><span data-claim="C20"></span> <span class="cid">C20</span></p>
+          </div>
+        </details>
+      </section>
+
+      <section class="bench" id="bench" aria-labelledby="bench-title" tabindex="-1">
+        <p class="half-label">Our study, application</p>
+        <h2 id="bench-title">Case bench: any of the 8,000 evaluation tasks</h2>
+        <p class="claim"><span data-claim="C24"></span> <span class="cid">C24</span></p>
+        <form class="bench-controls" id="bench-form">
+          <div class="field">
+            <label for="bench-k">Context points, K</label>
+            <select id="bench-k">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="40">40</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bench-task">Task, 0 to 1999</label>
+            <div class="stepper">
+              <button type="button" class="btn" id="bench-prev" aria-label="Previous task">Previous</button>
+              <input id="bench-task" type="number" inputmode="numeric" min="0" max="1999" step="1" value="0">
+              <button type="button" class="btn" id="bench-next" aria-label="Next task">Next</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bench-a">Compare</label>
+            <select id="bench-a"></select>
+          </div>
+          <div class="field">
+            <label for="bench-b">with</label>
+            <select id="bench-b"></select>
+          </div>
+        </form>
+        <p id="bench-status" class="bench-status" role="status" aria-live="polite"></p>
+        <div id="bench-error" class="error" hidden>
+          <p>This K's task file could not be loaded, so the bench is empty. The rest of the page does not depend on it.</p>
+          <button id="bench-retry" type="button" class="btn">Retry the task file</button>
+        </div>
+        <div class="bench-body">
+          <figure class="panel task">
+            <h3 id="case-title" class="fig-title">Task</h3>
+            <div id="case-plot" class="plot" role="img" aria-label="The selected task's true curve"></div>
+            <p id="case-curve" class="fig-note"></p>
+          </figure>
+          <div class="ladder-wrap">
+            <p class="scroll-hint" hidden>Scroll sideways to see every column</p>
+            <div class="scroll-region" role="region" aria-labelledby="ladder-caption" tabindex="0">
+              <table class="data ladder" id="ladder">
+                <caption id="ladder-caption">This task's mean squared error at each noise level</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Noise 0</th><th scope="col">0.01</th><th scope="col">0.03</th><th scope="col">0.1</th><th scope="col">0.3</th></tr></thead>
+                <tbody id="ladder-body"></tbody>
+              </table>
+            </div>
+            <p id="compare-summary" class="compare-summary"></p>
+            <div class="export-row">
+              <button type="button" class="btn primary" id="export">Export this task as JSON</button>
+              <span id="export-status" class="export-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="fig-note">The export carries the package version, the data sha256, the claim ids and every value with its source. <code>website/tools/check_case_export.py</code> compares each value with the run's per-episode file.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="refs" aria-labelledby="refs-title">
+        <h2 id="refs-title">Methods, evidence and sources</h2>
+        <details class="disclosure" id="limits">
+          <summary id="limits-summary"><h3>Methods and limits</h3></summary>
+          <div class="disclosure-body" id="limits-body">
+            <ul class="prose-list">
+              <li>One training seed per model, so the intervals leave out training-seed variation.</li>
+              <li>The models were trained on noise-free context. A model trained with noise in its context might learn to pool; this study does not test that.</li>
+              <li>One task family (the paper's sine curves), noise only on the context values and not on the positions, five noise levels and four values of K.</li>
+              <li>The factor-of-2 margin was set before the run. Read with no margin, the primary result says FuncAttn's error is lower by the factor in C1.</li>
+              <li>One laptop CPU, float32, 8 torch threads.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Evidence and checks</h3></summary>
+          <div class="disclosure-body">
+            <p class="prose">Every sentence with an id comes verbatim from <code>claims.json</code>, where each claim lists its evidence label and the files and JSON pointers behind it. Labels used here: clean rerun, separately implemented local validation, actual local execution, locally frozen, locally QA checked and unrun.</p>
+            <ul class="prose-list">
+              <li>Run of record: <code>results/extension/</code> (analysis, per-episode values, metadata, manifest).</li>
+              <li>Validation: <code>results/extension-validation.json</code>. Clean rerun: <code>results/rerun.json</code> and <code>results/rerun-1/</code>.</li>
+              <li>Baseline: <code>results/baseline-dev/</code> and <code>BASELINE_FIDELITY.md</code>. Protocol, sealed before the noise test: <code>PROTOCOL.md</code> and <code>results/freeze.json</code>.</li>
+              <li>This page's data: <code>website/build/project_data.py</code> builds it from the validated files and <code>website/build/check_projection.py</code> compares every field back.</li>
+            </ul>
+            <p class="prose" id="provenance"></p>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary><h3>Sources and licenses</h3></summary>
+          <div class="disclosure-body">
+            <ul class="prose-list">
+              <li>Paper: Xiao, Gao, Weber, Yang and Cremers, "Functional Attention: From Pairwise Affinities to Functional Correspondences", ICML 2026, arXiv 2605.31559v1, Section 5.1 and Figure 2.</li>
+              <li>Code: the authors' FUNCATTN repository, few-shot regression files at commit e7daa0f, MIT license, used unmodified.</li>
+              <li>Fonts: Hanken Grotesk and Source Serif 4, SIL Open Font License 1.1, self-hosted from Fontsource.</li>
+              <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0, commit 620163e.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Functional Attention: From Pairwise Affinities to Functional Correspondences"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{
+ "pairs": [
+  {
+   "name": "light text on paper",
+   "fg": "#1b2021",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#1b2021",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on paper",
+   "fg": "#434b4c",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on surface",
+   "fg": "#434b4c",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on paper",
+   "fg": "#5a6465",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5a6465",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on paper",
+   "fg": "#613b2b",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on surface",
+   "fg": "#613b2b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light error on paper",
+   "fg": "#a1301f",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light error on surface",
+   "fg": "#a1301f",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light intention on paper",
+   "fg": "#2f3536",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light intention on surface",
+   "fg": "#2f3536",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light other on paper",
+   "fg": "#6e7778",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light other on surface",
+   "fg": "#6e7778",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light border on paper",
+   "fg": "#737c7d",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light border on surface",
+   "fg": "#737c7d",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light ols on paper",
+   "fg": "#5f6869",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light ols on surface",
+   "fg": "#5f6869",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light text on accent button",
+   "fg": "#ffffff",
+   "bg": "#613b2b",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring (accent) on paper",
+   "fg": "#613b2b",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on paper",
+   "fg": "#e4e8e7",
+   "bg": "#121616",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#e4e8e7",
+   "bg": "#1a1f1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on paper",
+   "fg": "#bac2c1",
+   "bg": "#121616",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on surface",
+   "fg": "#bac2c1",
+   "bg": "#1a1f1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on paper",
+   "fg": "#9aa4a3",
+   "bg": "#121616",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#9aa4a3",
+   "bg": "#1a1f1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on paper",
+   "fg": "#d9a688",
+   "bg": "#121616",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on surface",
+   "fg": "#d9a688",
+   "bg": "#1a1f1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark error on paper",
+   "fg": "#f0a08f",
+   "bg": "#121616",
+   "kind": "text"
+  },
+  {
+   "name": "dark error on surface",
+   "fg": "#f0a08f",
+   "bg": "#1a1f1f",
+   "kind": "text"
+  },
+  {
+   "name": "dark intention on paper",
+   "fg": "#d3d9d8",
+   "bg": "#121616",
+   "kind": "ui"
+  },
+  {
+   "name": "dark intention on surface",
+   "fg": "#d3d9d8",
+   "bg": "#1a1f1f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark other on paper",
+   "fg": "#8f9998",
+   "bg": "#121616",
+   "kind": "ui"
+  },
+  {
+   "name": "dark other on surface",
+   "fg": "#8f9998",
+   "bg": "#1a1f1f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark border on paper",
+   "fg": "#7f8988",
+   "bg": "#121616",
+   "kind": "ui"
+  },
+  {
+   "name": "dark border on surface",
+   "fg": "#7f8988",
+   "bg": "#1a1f1f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ols on paper",
+   "fg": "#a2abaa",
+   "bg": "#121616",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ols on surface",
+   "fg": "#a2abaa",
+   "bg": "#1a1f1f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on accent button",
+   "fg": "#121616",
+   "bg": "#d9a688",
+   "kind": "text"
+  },
+  {
+   "name": "dark focus ring (accent) on paper",
+   "fg": "#d9a688",
+   "bg": "#121616",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart ink (FuncAttn line, noise stems) on surface",
+   "fg": "#8b5a3c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart ink (FuncAttn line, noise stems) on paper",
+   "fg": "#8b5a3c",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  }
+ ]
+}

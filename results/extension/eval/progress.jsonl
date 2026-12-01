@@ -1,0 +1,24 @@
+{"K": 5, "sigma": 0.0, "seconds": 6.6, "mean_mse": {"Attention": 0.7572827089306448, "Intention": 0.19131155006197514, "Transolver": 1.4467091393255542, "FuncAttn": 0.004985971057022677, "FamilyOLS": 4.362700624010667e-15}}
+{"K": 5, "sigma": 0.01, "seconds": 14.5, "mean_mse": {"Attention": 0.7574997296069632, "Intention": 0.19130644571407948, "Transolver": 1.4467819953381549, "FuncAttn": 0.0050654797288606805, "FamilyOLS": 5.589327741925502e-05}}
+{"K": 5, "sigma": 0.03, "seconds": 21.6, "mean_mse": {"Attention": 0.7583986589515698, "Intention": 0.19200798923704496, "Transolver": 1.4473792721282517, "FuncAttn": 0.005734449099819358, "FamilyOLS": 0.000503039648249838}}
+{"K": 5, "sigma": 0.1, "seconds": 30.1, "mean_mse": {"Attention": 0.7664226310666709, "Intention": 0.20197856083848456, "Transolver": 1.4542111984326038, "FuncAttn": 0.013430366830545609, "FamilyOLS": 0.0055893295708347}}
+{"K": 5, "sigma": 0.3, "seconds": 37.4, "mean_mse": {"Attention": 0.8308729018450249, "Intention": 0.2948324919388979, "Transolver": 1.5143720233982894, "FuncAttn": 0.0813145761089836, "FamilyOLS": 0.050303969697173295}}
+{"K": 5, "jacobian_done": true, "seconds": 52.9}
+{"K": 10, "sigma": 0.0, "seconds": 58.3, "mean_mse": {"Attention": 0.1202552890182942, "Intention": 0.0070753235845106704, "Transolver": 0.41974385300420547, "FuncAttn": 0.00018391662433017686, "FamilyOLS": 3.4302333648966035e-15}}
+{"K": 10, "sigma": 0.01, "seconds": 64.0, "mean_mse": {"Attention": 0.12034518945162927, "Intention": 0.007139039424494285, "Transolver": 0.4197784583309985, "FuncAttn": 0.00023135678762821498, "FamilyOLS": 2.1857988876907742e-05}}
+{"K": 10, "sigma": 0.03, "seconds": 69.1, "mean_mse": {"Attention": 0.12082674184511416, "Intention": 0.007569193773502775, "Transolver": 0.42020767929674185, "FuncAttn": 0.0005880337071976101, "FamilyOLS": 0.00019672192631222537}}
+{"K": 10, "sigma": 0.1, "seconds": 74.6, "mean_mse": {"Attention": 0.12573912237683543, "Intention": 0.012220142334452249, "Transolver": 0.4254900649377378, "FuncAttn": 0.004585270130786739, "FamilyOLS": 0.002185799139462657}}
+{"K": 10, "sigma": 0.3, "seconds": 80.0, "mean_mse": {"Attention": 0.16842182098748162, "Intention": 0.05251577260106569, "Transolver": 0.472983536190819, "FuncAttn": 0.03956766705236805, "FamilyOLS": 0.019672193030392526}}
+{"K": 10, "jacobian_done": true, "seconds": 104.4}
+{"K": 20, "sigma": 0.0, "seconds": 112.6, "mean_mse": {"Attention": 0.009393284901856532, "Intention": 0.0008571945013874825, "Transolver": 0.09199898944475171, "FuncAttn": 6.186830808251109e-05, "FamilyOLS": 2.9865501312667173e-15}}
+{"K": 20, "sigma": 0.01, "seconds": 121.1, "mean_mse": {"Attention": 0.009425191267939226, "Intention": 0.000879830764578287, "Transolver": 0.09206112440730431, "FuncAttn": 8.229574805102402e-05, "FamilyOLS": 1.0331095276617516e-05}}
+{"K": 20, "sigma": 0.03, "seconds": 128.9, "mean_mse": {"Attention": 0.009641984307771054, "Intention": 0.001057727244663056, "Transolver": 0.09244520873685542, "FuncAttn": 0.00023977244407990384, "FamilyOLS": 9.297981891585657e-05}}
+{"K": 20, "sigma": 0.1, "seconds": 136.9, "mean_mse": {"Attention": 0.012023181266034954, "Intention": 0.003070108865525981, "Transolver": 0.09651754931785399, "FuncAttn": 0.0020154700738585236, "FamilyOLS": 0.0010331091297401775}}
+{"K": 20, "sigma": 0.3, "seconds": 145.5, "mean_mse": {"Attention": 0.03365207168355119, "Intention": 0.02074440100393258, "Transolver": 0.13153607609099707, "FuncAttn": 0.017584859248367137, "FamilyOLS": 0.00929798273314632}}
+{"K": 20, "jacobian_done": true, "seconds": 187.4}
+{"K": 40, "sigma": 0.0, "seconds": 194.1, "mean_mse": {"Attention": 0.0016294967458184146, "Intention": 0.0005227531858112684, "Transolver": 0.03702230579079605, "FuncAttn": 5.8064001715017354e-05, "FamilyOLS": 3.0038055345742678e-15}}
+{"K": 40, "sigma": 0.01, "seconds": 200.5, "mean_mse": {"Attention": 0.0016406627855340048, "Intention": 0.0005323377838320766, "Transolver": 0.037054937681044973, "FuncAttn": 6.726528592975001e-05, "FamilyOLS": 4.958919270690569e-06}}
+{"K": 40, "sigma": 0.03, "seconds": 207.3, "mean_mse": {"Attention": 0.0017334479722949255, "Intention": 0.0006157171369447951, "Transolver": 0.0372947708413185, "FuncAttn": 0.00014037460895656296, "FamilyOLS": 4.4630289431369115e-05}}
+{"K": 40, "sigma": 0.1, "seconds": 215.3, "mean_mse": {"Attention": 0.0028031650219927542, "Intention": 0.0015860534585626738, "Transolver": 0.03996717837851247, "FuncAttn": 0.0009706798089346194, "FamilyOLS": 0.0004958922144453677}}
+{"K": 40, "sigma": 0.3, "seconds": 223.3, "mean_mse": {"Attention": 0.012668986052158288, "Intention": 0.010167272880091331, "Transolver": 0.06331396280019544, "FuncAttn": 0.008266599170157861, "FamilyOLS": 0.004463030207004351}}
+{"K": 40, "jacobian_done": true, "seconds": 303.2}

@@ -1,0 +1,238 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "loadingSelector": "[aria-busy='true']",
+ "storageKeys": [
+  "study004-bench"
+ ],
+ "expand": [
+  "details"
+ ],
+ "steps": [
+  {
+   "name": "pick K 40 and task 17",
+   "actions": [
+    {
+     "select": [
+      "#bench-k",
+      "40"
+     ]
+    },
+    {
+     "fill": [
+      "#bench-task",
+      "17"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "wait": 600
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "Task 17 of 2,000 at K = 40"
+     ]
+    },
+    {
+     "count": [
+      "#ladder-body tr",
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next task",
+   "actions": [
+    {
+     "click": "#bench-next"
+    },
+    {
+     "wait": 150
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "Task 18 of"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare Attention with Transolver",
+   "actions": [
+    {
+     "select": [
+      "#bench-a",
+      "Attention"
+     ]
+    },
+    {
+     "select": [
+      "#bench-b",
+      "Transolver"
+     ]
+    },
+    {
+     "wait": 150
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#ladder-body tr.pick-a th",
+      "Attention"
+     ]
+    },
+    {
+     "text": [
+      "#compare-summary",
+      "Transolver's error is"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "show noise 0.3 on the saved task",
+   "actions": [
+    {
+     "click": "[data-level='4']"
+    },
+    {
+     "wait": 100
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#readout",
+      "noise 0.3"
+     ]
+    },
+    {
+     "count": [
+      "[data-level='4'][aria-pressed='true']",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "play and pause the noise levels",
+   "actions": [
+    {
+     "click": "#play"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "click": "#pause"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#playstate",
+      "Paused"
+     ]
+    },
+    {
+     "text": [
+      "#readout",
+      "Task 0 at noise"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods and limits",
+   "actions": [
+    {
+     "click": "#limits-summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#limits-body"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   },
+   {
+    "text": [
+     "#readout",
+     "noise 0.1"
+    ]
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "Paused"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "export": {
+  "before": [
+   {
+    "select": [
+     "#bench-k",
+     "10"
+    ]
+   },
+   {
+    "fill": [
+     "#bench-task",
+     "1234"
+    ]
+   },
+   {
+    "press": "Enter"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "select": [
+     "#bench-a",
+     "FuncAttn"
+    ]
+   },
+   {
+    "select": [
+     "#bench-b",
+     "Intention"
+    ]
+   },
+   {
+    "wait": 150
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_case_export.py {file} --selftest"
+ },
+ "notFoundSelector": "main",
+ "minTabStops": 8
+}

@@ -1,0 +1,27 @@
+{
+ "model": "intention",
+ "seed": 0,
+ "iters": 50000,
+ "K": 32,
+ "threads": 6,
+ "config": {
+  "batch_size": 8,
+  "K": 32,
+  "Q": 200,
+  "lr": 0.0003,
+  "ridge": 0.0001,
+  "init_param": true
+ },
+ "torch": "2.15.0",
+ "train_seconds": 1828.6,
+ "final_loss": 0.0005145748145878315,
+ "mean_loss_last_1000": 0.0005236619848219561,
+ "upstream_eval_mse": {
+  "5": 0.2636844584040227,
+  "10": 0.007935152066336286,
+  "20": 0.0008618264324337588,
+  "40": 0.0005716834941949855
+ },
+ "checkpoint": "intention_k32_seed0.pth",
+ "checkpoint_sha256": "ca66f48c452e62ac47ef0642efed6d595c5af3579b9bf6933ae82a47ba82b023"
+}

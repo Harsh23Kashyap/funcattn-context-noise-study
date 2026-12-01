@@ -1,0 +1,79 @@
+{
+ "train_seed": 0,
+ "methods": [
+  "Attention",
+  "Intention",
+  "Transolver",
+  "FuncAttn"
+ ],
+ "sigmas": [
+  0.0,
+  0.01,
+  0.03,
+  0.1,
+  0.3
+ ],
+ "K_grid": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "episodes": 2000,
+ "jacobian_episodes": 500,
+ "M": 200,
+ "cohort_base_seed": 5521,
+ "threads": 8,
+ "torch": "2.15.0",
+ "episode_sha256": {
+  "5": "938220348e24b2d53ecf47809b0668d5a74d0193d8e9791f6c8f25e7b347546c",
+  "10": "f706e9b944a3bdefb1cfb64043f389ddfc7267cb368922c225f592c0f0d2bb79",
+  "20": "adf7e03cac66ab46d7de4b916a0564e65a391c21a23970f607c132733ea28d02",
+  "40": "4967677e63f53712818bf5d12e89193bb1420f362be656b72d6bc6d9efe99c7d"
+ },
+ "linearity_error": {
+  "5": {
+   "Attention": 0.1574223556733387,
+   "Intention": 2.6420313683098692e-12,
+   "Transolver": 3.595399474430064e-16,
+   "FuncAttn": 3.5094297288773627e-16
+  },
+  "10": {
+   "Attention": 0.11536879193928341,
+   "Intention": 2.2729033607156402e-12,
+   "Transolver": 4.254788121290839e-16,
+   "FuncAttn": 3.6092508597220246e-16
+  },
+  "20": {
+   "Attention": 0.09173653516692512,
+   "Intention": 4.695185313160145e-12,
+   "Transolver": 5.057914619525432e-16,
+   "FuncAttn": 4.527886834062007e-16
+  },
+  "40": {
+   "Attention": 0.07557623982974027,
+   "Intention": 9.067894690126446e-12,
+   "Transolver": 6.295740113010159e-16,
+   "FuncAttn": 4.3607620055804693e-16
+  }
+ },
+ "checkpoints": {
+  "Attention": {
+   "file": "results/baseline-dev/checkpoints/attention_k32_seed0.pth",
+   "sha256": "9afd9190e6eb98eadd987445356b0711bb91a0d6a13474068c0eb9dadc55f28c"
+  },
+  "Intention": {
+   "file": "results/baseline-dev/checkpoints/intention_k32_seed0.pth",
+   "sha256": "ca66f48c452e62ac47ef0642efed6d595c5af3579b9bf6933ae82a47ba82b023"
+  },
+  "Transolver": {
+   "file": "results/baseline-dev/checkpoints/transolver_k32_seed0.pth",
+   "sha256": "fceb57787fc06af64a44e9897baa05dd6faaf5ce2e3f4462b5d1cfe696502361"
+  },
+  "FuncAttn": {
+   "file": "results/baseline-dev/checkpoints/funcattn_k32_seed0.pth",
+   "sha256": "522cd1cb830308d6a3ad73af20ef2275882183510a61928d152c49d2aa9425e1"
+  }
+ },
+ "seconds": 266.2
+}

@@ -1,0 +1,29 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T08:40:30+0530",
+ "files": {
+  "PROTOCOL.md": "a7f739d233699137fc9ad4bbffaef0693c0d382f1c82576afe7df9d9674a0f1c",
+  "environment/pyproject.toml": "989ab8ea47caa27f9a9432b89163038440d0c539e0005208279241ce9a219912",
+  "environment/uv.lock": "c87a89d367b8ba31d048d5ef931c2c0cba14702cc8e74544eb1e0c6c0755bcfb",
+  "results/baseline-dev/checkpoints/attention_k32_seed0.pth": "9afd9190e6eb98eadd987445356b0711bb91a0d6a13474068c0eb9dadc55f28c",
+  "results/baseline-dev/checkpoints/funcattn_k32_seed0.pth": "522cd1cb830308d6a3ad73af20ef2275882183510a61928d152c49d2aa9425e1",
+  "results/baseline-dev/checkpoints/intention_k32_seed0.pth": "ca66f48c452e62ac47ef0642efed6d595c5af3579b9bf6933ae82a47ba82b023",
+  "results/baseline-dev/checkpoints/transolver_k32_seed0.pth": "fceb57787fc06af64a44e9897baa05dd6faaf5ce2e3f4462b5d1cfe696502361",
+  "results/baseline-dev/eval-paired.json": "a9a0789738b43cd2f0fa1a0abcee4c7a9acec2cd0c31351159ed8595c5baedb6",
+  "scripts/run_extension.py": "ec0ccc46b92edc150e21fe775cb0b1dbed9d42d036f3f055bba729e0a5acd473",
+  "scripts/run_seed_replication.py": "e9c8705e1fc94e298f0b1c3e7e9cdf38cb01aac09b33b8c4fe227ce3ac3216e6",
+  "src/study/analyze_extension.py": "920d75ae0e1fe9e179847fb5726f7997e1ed81fff18fb45d76f67912ef5ad298",
+  "src/study/cohort.py": "11f4c0371829e0d10debba201198295b959f14cb9137e13570fe4cb96f192b6f",
+  "src/study/common.py": "b3dc97583fd00b18722e53dcfa7c789ffbf293ff2754d329649bce7ca40dab7e",
+  "src/study/eval_extension.py": "00791e378ba88759ae69427501d16f2aad4bc4a87d59a7d1c0f46f225c89ca69",
+  "src/study/guard.py": "f36d01a7a377ecc1e54f342b5ddfbea7a7dc39ecadc467223e10acdb71208cc5",
+  "src/study/train_model.py": "95f525805a273c0ce49136dd1b17ddc295945b0e7429df4c79fc405b20823631",
+  "src/upstream/LICENSE": "e37133bb475826fa4429e3a92934e98f850782132948ab1fc4d1cdb96ba0a92f",
+  "src/upstream/data.py": "cb21ece43be2c1a4acbaad99db2eb8b728fda9c26798da762c0d2629e1fd29b4",
+  "src/upstream/models.py": "1a57104ff7d085ee4b3c3ad52c7ede07e2fa15f846c0d8a0b5c2c6998e216da5",
+  "src/upstream/plot_fig2.py": "8c6b29a8951100ca92b05eccb476a54e10eff00421dea3f0d773f1c6f89bc7f9",
+  "src/upstream/train.py": "53f619c07e9b47b7d5ce799b6bbea1d86609e4cad5350170ddafb2bbd5eb1764",
+  "src/upstream/trainer.py": "cbcdc7912c25314e02109dffbb23d62bd32cc40a6d3ee486ab6af10f515b44d0",
+  "tests/test_study.py": "017fd57136055f8222220503c3f76817489e95b1b11418b6599e081d354b3778"
+ }
+}

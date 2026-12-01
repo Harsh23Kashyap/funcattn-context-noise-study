@@ -1,0 +1,331 @@
+{
+ "T1_ordering": {
+  "pass": true,
+  "per_K": [
+   {
+    "K": 5,
+    "ok": true
+   },
+   {
+    "K": 10,
+    "ok": true
+   },
+   {
+    "K": 15,
+    "ok": true
+   },
+   {
+    "K": 20,
+    "ok": true
+   },
+   {
+    "K": 25,
+    "ok": true
+   },
+   {
+    "K": 30,
+    "ok": true
+   },
+   {
+    "K": 35,
+    "ok": true
+   },
+   {
+    "K": 40,
+    "ok": true
+   }
+  ]
+ },
+ "T2_headline": {
+  "pass": false,
+  "checks": [
+   {
+    "check": "Attention / FuncAttn at K = 40 >= 100",
+    "value": 30.35373689232159,
+    "ok": false
+   },
+   {
+    "check": "Transolver / FuncAttn at K = 40 >= 100",
+    "value": 613.9020378780051,
+    "ok": true
+   },
+   {
+    "check": "Intention / FuncAttn at K = 20 >= 10",
+    "value": 12.58459166863879,
+    "ok": true
+   },
+   {
+    "check": "FuncAttn at K = 5 below Attention at K = 40",
+    "value": 3.2371645856331392,
+    "ok": false
+   }
+  ]
+ },
+ "T3_magnitude": {
+  "pass": true,
+  "within": 24,
+  "of": 32,
+  "points": [
+   {
+    "method": "Attention",
+    "K": 5,
+    "paper": 1.59,
+    "ours": 0.8357851346607879,
+    "log10_ratio": -0.2793024818394823,
+    "ok": true
+   },
+   {
+    "method": "Attention",
+    "K": 10,
+    "paper": 0.402,
+    "ours": 0.10320445918092039,
+    "log10_ratio": -0.5905275907174112,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 15,
+    "paper": 0.139,
+    "ours": 0.02843924817642546,
+    "log10_ratio": -0.6890966891086595,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 20,
+    "paper": 0.0691,
+    "ours": 0.0107167205919954,
+    "log10_ratio": -0.8094161395072951,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 25,
+    "paper": 0.0428,
+    "ours": 0.004574008326594485,
+    "log10_ratio": -0.9711468181454274,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 30,
+    "paper": 0.0272,
+    "ours": 0.0028575604482775087,
+    "log10_ratio": -0.9785734778887719,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 35,
+    "paper": 0.0199,
+    "ours": 0.00214466716030729,
+    "log10_ratio": -0.9674931746013227,
+    "ok": false
+   },
+   {
+    "method": "Attention",
+    "K": 40,
+    "paper": 0.0169,
+    "ours": 0.0016787993562890915,
+    "log10_ratio": -1.0028879105980173,
+    "ok": false
+   },
+   {
+    "method": "Intention",
+    "K": 5,
+    "paper": 0.014,
+    "ours": 0.2564873828687868,
+    "log10_ratio": 1.2629379704743293,
+    "ok": false
+   },
+   {
+    "method": "Intention",
+    "K": 10,
+    "paper": 0.00393,
+    "ours": 0.0064952392056549435,
+    "log10_ratio": 0.21820259945748685,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 15,
+    "paper": 0.00224,
+    "ours": 0.0015710277108322772,
+    "log10_ratio": -0.15406417285153592,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 20,
+    "paper": 0.00157,
+    "ours": 0.0008170037949422112,
+    "log10_ratio": -0.2836755785957488,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 25,
+    "paper": 0.00114,
+    "ours": 0.0005693745028710691,
+    "log10_ratio": -0.30150683620788776,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 30,
+    "paper": 0.00102,
+    "ours": 0.0005186628152310732,
+    "log10_ratio": -0.2937150587574137,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 35,
+    "paper": 0.000887,
+    "ours": 0.00048463068731696696,
+    "log10_ratio": -0.26251270918322284,
+    "ok": true
+   },
+   {
+    "method": "Intention",
+    "K": 40,
+    "paper": 0.00082,
+    "ours": 0.0004997556848282693,
+    "log10_ratio": -0.21505610937243994,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 5,
+    "paper": 1.47,
+    "ours": 1.3811040930257739,
+    "log10_ratio": -0.027090922409196118,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 10,
+    "paper": 0.426,
+    "ours": 0.39303919094728307,
+    "log10_ratio": -0.03497374194982941,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 15,
+    "paper": 0.171,
+    "ours": 0.1622115766152367,
+    "log10_ratio": -0.022914264951624033,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 20,
+    "paper": 0.101,
+    "ours": 0.09574554803166073,
+    "log10_ratio": -0.023202784460349967,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 25,
+    "paper": 0.0665,
+    "ours": 0.06699761122802272,
+    "log10_ratio": 0.0032376730845484463,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 30,
+    "paper": 0.0484,
+    "ours": 0.048497832012218425,
+    "log10_ratio": 0.0008769632222862817,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 35,
+    "paper": 0.0423,
+    "ours": 0.042537063600076364,
+    "log10_ratio": 0.0024271392001503508,
+    "ok": true
+   },
+   {
+    "method": "Transolver",
+    "K": 40,
+    "paper": 0.0349,
+    "ours": 0.0339535902834707,
+    "log10_ratio": -0.01193972322162423,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 5,
+    "paper": 0.0106,
+    "ours": 0.005434549822562758,
+    "log10_ratio": -0.2901422906555724,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 10,
+    "paper": 0.000379,
+    "ours": 0.00015593519203430787,
+    "log10_ratio": -0.3856950705230713,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 15,
+    "paper": 5.09e-05,
+    "ours": 7.944779437037596e-05,
+    "log10_ratio": 0.19336406249082805,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 20,
+    "paper": 3.47e-05,
+    "ours": 6.492096179633791e-05,
+    "log10_ratio": 0.2720554704321459,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 25,
+    "paper": 3.06e-05,
+    "ours": 5.954757426735341e-05,
+    "log10_ratio": 0.28914264825812236,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 30,
+    "paper": 3.03e-05,
+    "ours": 6.020697854169157e-05,
+    "log10_ratio": 0.29820420439166856,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 35,
+    "paper": 2.95e-05,
+    "ours": 5.773401323827784e-05,
+    "log10_ratio": 0.29160973148512365,
+    "ok": true
+   },
+   {
+    "method": "FuncAttn",
+    "K": 40,
+    "paper": 2.82e-05,
+    "ours": 5.5307831198661004e-05,
+    "log10_ratio": 0.292537520373614,
+    "ok": true
+   }
+  ]
+ },
+ "verdict": "discrepancy in ordering or headline ratios",
+ "input": {
+  "eval-paper.json": "5a9a5e92da88fc080f27fc2121a6b762a691cad27b17c5a5c0b8882b7cfc5cca"
+ }
+}

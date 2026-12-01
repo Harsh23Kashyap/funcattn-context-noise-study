@@ -1,0 +1,1054 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At noise of standard deviation 0.1 on 20 context points, Intention's mean squared error was 1.52 times FuncAttn's (95% interval 1.46 to 1.59, 2,000 episodes), a tie under the factor-of-2 margin fixed before the run.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.1",
+    "20",
+    "1.52",
+    "95%",
+    "1.46",
+    "1.59",
+    "2,000",
+    "2"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Both pre-registered targets were missed: pooling predicted an interval above 2 and amplification an interval below 1/2.",
+   "label": "clean rerun",
+   "display_values": [
+    "2",
+    "1/2"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Without noise, on the same 2,000 episodes, the ratio was 13.9 (95% interval 13.4 to 14.4).",
+   "label": "clean rerun",
+   "display_values": [
+    "2,000",
+    "13.9",
+    "95%",
+    "13.4",
+    "14.4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "FuncAttn still had the lower error in 1,378 of the 1,799 episodes where the two models differed by more than 0.05 in log10 (two-sided sign test p = 2.2e-118).",
+   "label": "clean rerun",
+   "display_values": [
+    "1,378",
+    "1,799",
+    "0.05",
+    "log10",
+    "2.2e-118"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Mechanism verdict: mixed. Intention's Jacobian noise gain was 1.13 to 1.36 times FuncAttn's, and the log-log slopes over K were -1.09 for FuncAttn and -1.16 for Intention, so neither pooling nor amplification was supported.",
+   "label": "clean rerun",
+   "display_values": [
+    "1.13",
+    "1.36",
+    "-1.09",
+    "-1.16"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The noise term followed the measured gains: the curvature of mean error in sigma over the Jacobian gain was 0.91 to 1.03 in 12 of 12 model and K pairs.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "0.91",
+    "1.03",
+    "12",
+    "12"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "At noise 0.3 with 20 context points, the ratio was 1.18 (95% interval 1.13 to 1.23), close to the gain ratio of 1.13.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.3",
+    "20",
+    "1.18",
+    "95%",
+    "1.13",
+    "1.23",
+    "1.13"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Across 20 combinations of K and noise level, FuncAttn's advantage persisted in 15, tied in 5 and reversed in none.",
+   "label": "clean rerun",
+   "display_values": [
+    "20",
+    "15",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The ordering FuncAttn, Intention, Attention, Transolver held in 20 of 20 cells.",
+   "label": "clean rerun",
+   "display_values": [
+    "20",
+    "20"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "At noise 0.1 with 20 context points, FuncAttn's mean error was 1.95 times that of least squares on sin(x) and cos(x), which knows the task family exactly.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.1",
+    "20",
+    "1.95"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A validator written separately from the producer code passed 23 of 23 checks and rejected 11 of 11 planted corruptions.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "23",
+    "23",
+    "11",
+    "11"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun in a fresh environment reproduced 200,000 of 200,000 per-episode values bit for bit; it reused the sealed checkpoints and did not retrain.",
+   "label": "clean rerun",
+   "display_values": [
+    "200,000",
+    "200,000"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The protocol, code and checkpoints were sealed before any model was evaluated on noisy context.",
+   "label": "locally frozen",
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "With the authors' released code trained once at seed 0, FuncAttn's noise-free error at 20 context points was 12.6 times lower than Intention's, against about 45 in the paper's figure.",
+   "label": "actual local execution",
+   "display_values": [
+    "0",
+    "20",
+    "12.6",
+    "45"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Our softmax-attention baseline had 3.9 to 10 times lower error than the paper's curve from 10 context points on, so its gap to FuncAttn at 40 points was 30 times rather than up to three orders of magnitude.",
+   "label": "actual local execution",
+   "display_values": [
+    "3.9",
+    "10",
+    "10",
+    "40",
+    "30"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "On our run FuncAttn with five observations did not beat attention with forty (mean squared error 5.43e-3 against 1.68e-3).",
+   "label": "actual local execution",
+   "display_values": [
+    "5.43e-3",
+    "1.68e-3"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Transolver matched the paper's curve within 8% at every K.",
+   "label": "actual local execution",
+   "display_values": [
+    "8%"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "We read the baseline gaps as differences in setup: one training seed, a CPU run in float32, and the released code's layer widths where the paper's Table 8 lists others.",
+   "label": "actual local execution",
+   "display_values": [
+    "8"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Intention's float32 per-episode error is not exactly quadratic in the noise level (median deviation 9.2e-5 to 5.0e-4 of the episode's largest error); its cell means are consistent with the gain.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "9.2e-5",
+    "5.0e-4"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "Seed replication at two more training seeds has not been run, so the interval covers task and noise sampling but not training-seed variation.",
+   "label": "unrun",
+   "display_values": []
+  },
+  {
+   "id": "C21",
+   "text": "We evaluated the authors' four seed-0 models on 2,000 synthetic sine tasks per K, for K = 5, 10, 20 and 40, with Gaussian noise of standard deviation 0, 0.01, 0.03, 0.1 and 0.3 on the context values.",
+   "label": "clean rerun",
+   "display_values": [
+    "2,000",
+    "5",
+    "10",
+    "20",
+    "40",
+    "0",
+    "0.01",
+    "0.03",
+    "0.1",
+    "0.3"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Intention, the control, had mean squared error 3.070e-3 against FuncAttn's 2.015e-3 in that cell; without noise the values were 8.57e-4 and 6.19e-5.",
+   "label": "clean rerun",
+   "display_values": [
+    "3.070e-3",
+    "2.015e-3",
+    "8.57e-4",
+    "6.19e-5"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "Saved example, picked by position and not by outcome: task 0 of the 2,000 at 20 context points, the curve 1.40 sin(x - 2.34). On this task FuncAttn's mean squared error at noise 0, 0.01, 0.03, 0.1 and 0.3 was 1.34e-5, 2.75e-5, 9.28e-5, 7.11e-4 and 5.82e-3, and Intention's was 2.07e-4, 2.29e-4, 3.08e-4, 9.56e-4 and 5.79e-3.",
+   "label": "clean rerun",
+   "display_values": [
+    "0",
+    "2,000",
+    "20",
+    "1.40",
+    "2.34",
+    "0",
+    "0.01",
+    "0.03",
+    "0.1",
+    "0.3",
+    "1.34e-5",
+    "2.75e-5",
+    "9.28e-5",
+    "7.11e-4",
+    "5.82e-3",
+    "2.07e-4",
+    "2.29e-4",
+    "3.08e-4",
+    "9.56e-4",
+    "5.79e-3"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "The case bench holds all 8,000 evaluation tasks, 2,000 at each of K = 5, 10, 20 and 40: each task's mean squared error for five methods at five noise levels (200,000 values from the run of record, rounded to 3 significant figures for display and 4 in the export) and its amplitude and phase, regenerated from the protocol's Data section with a sha256 that matched the run's record at 4 of 4 K. Its export lists every value, and website/tools/check_case_export.py compares each one with the per-episode file.",
+   "label": "locally QA checked",
+   "display_values": [
+    "8,000",
+    "2,000",
+    "5",
+    "10",
+    "20",
+    "40",
+    "200,000",
+    "3",
+    "4",
+    "4",
+    "4"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "Ratio of Intention's mean squared error to FuncAttn's, with its 95% interval and category, in each of the 20 combinations of K and noise level: K = 5, noise 0: 38.4 (24.8 to 65.8), persists; K = 5, noise 0.01: 37.8 (24.6 to 64.1), persists; K = 5, noise 0.03: 33.5 (22.7 to 52.7), persists; K = 5, noise 0.1: 15 (12 to 18.9), persists; K = 5, noise 0.3: 3.63 (3.18 to 4.14), persists; K = 10, noise 0: 38.5 (25.4 to 55.7), persists; K = 10, noise 0.01: 30.9 (21.3 to 43), persists; K = 10, noise 0.03: 12.9 (10.3 to 15.9), persists; K = 10, noise 0.1: 2.67 (2.37 to 3.04), persists; K = 10, noise 0.3: 1.33 (1.25 to 1.41), tie; K = 20, noise 0: 13.9 (13.4 to 14.4), persists; K = 20, noise 0.01: 10.7 (10.3 to 11.1), persists; K = 20, noise 0.03: 4.41 (4.21 to 4.62), persists; K = 20, noise 0.1: 1.52 (1.46 to 1.59), tie; K = 20, noise 0.3: 1.18 (1.13 to 1.23), tie; K = 40, noise 0: 9 (8.87 to 9.14), persists; K = 40, noise 0.01: 7.91 (7.76 to 8.07), persists; K = 40, noise 0.03: 4.39 (4.24 to 4.54), persists; K = 40, noise 0.1: 1.63 (1.57 to 1.7), tie; K = 40, noise 0.3: 1.23 (1.19 to 1.28), tie.",
+   "label": "clean rerun",
+   "display_values": [
+    "95%",
+    "20",
+    "5",
+    "0",
+    "38.4",
+    "24.8",
+    "65.8",
+    "5",
+    "0.01",
+    "37.8",
+    "24.6",
+    "64.1",
+    "5",
+    "0.03",
+    "33.5",
+    "22.7",
+    "52.7",
+    "5",
+    "0.1",
+    "15",
+    "12",
+    "18.9",
+    "5",
+    "0.3",
+    "3.63",
+    "3.18",
+    "4.14",
+    "10",
+    "0",
+    "38.5",
+    "25.4",
+    "55.7",
+    "10",
+    "0.01",
+    "30.9",
+    "21.3",
+    "43",
+    "10",
+    "0.03",
+    "12.9",
+    "10.3",
+    "15.9",
+    "10",
+    "0.1",
+    "2.67",
+    "2.37",
+    "3.04",
+    "10",
+    "0.3",
+    "1.33",
+    "1.25",
+    "1.41",
+    "20",
+    "0",
+    "13.9",
+    "13.4",
+    "14.4",
+    "20",
+    "0.01",
+    "10.7",
+    "10.3",
+    "11.1",
+    "20",
+    "0.03",
+    "4.41",
+    "4.21",
+    "4.62",
+    "20",
+    "0.1",
+    "1.52",
+    "1.46",
+    "1.59",
+    "20",
+    "0.3",
+    "1.18",
+    "1.13",
+    "1.23",
+    "40",
+    "0",
+    "9",
+    "8.87",
+    "9.14",
+    "40",
+    "0.01",
+    "7.91",
+    "7.76",
+    "8.07",
+    "40",
+    "0.03",
+    "4.39",
+    "4.24",
+    "4.54",
+    "40",
+    "0.1",
+    "1.63",
+    "1.57",
+    "1.7",
+    "40",
+    "0.3",
+    "1.23",
+    "1.19",
+    "1.28"
+   ]
+  },
+  {
+   "id": "C26",
+   "text": "At 20 context points, mean squared error over the 2,000 tasks at noise 0, 0.01, 0.03, 0.1 and 0.3 was 6.19e-5, 8.23e-5, 2.40e-4, 2.02e-3 and 1.76e-2 for FuncAttn, and 8.57e-4, 8.80e-4, 1.06e-3, 3.07e-3 and 2.07e-2 for Intention.",
+   "label": "clean rerun",
+   "display_values": [
+    "20",
+    "2,000",
+    "0",
+    "0.01",
+    "0.03",
+    "0.1",
+    "0.3",
+    "6.19e-5",
+    "8.23e-5",
+    "2.40e-4",
+    "2.02e-3",
+    "1.76e-2",
+    "8.57e-4",
+    "8.80e-4",
+    "1.06e-3",
+    "3.07e-3",
+    "2.07e-2"
+   ]
+  }
+ ],
+ "methods": [
+  "FuncAttn",
+  "Intention",
+  "Attention",
+  "Transolver",
+  "FamilyOLS"
+ ],
+ "sigmas": [
+  0.0,
+  0.01,
+  0.03,
+  0.1,
+  0.3
+ ],
+ "K_grid": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "run_of_record": "results/extension/",
+ "per_episode_sha256": "604815f5e189aedd0d9d3f5889ae2f1ea6c19284ab8e3d110fef5f116f275d22",
+ "cases": {
+  "5": {
+   "file": "cases-5.json",
+   "sha256": "bb9e33411fa140af881a2394d4a884960a43ef127292a3b070c22fe8957ad547"
+  },
+  "10": {
+   "file": "cases-10.json",
+   "sha256": "82cedcee12856814bfe3beb50c409de295ae9ff0f13f42ce9ba6d79691a41b95"
+  },
+  "20": {
+   "file": "cases-20.json",
+   "sha256": "9c19848bd08da224936637c7e8e9fe23ad28a3ab08fcd93397052ebc67fe6071"
+  },
+  "40": {
+   "file": "cases-40.json",
+   "sha256": "edc73e4983d7122f244f9482f1dd8fb219b81a41fbda5c6b4258c587daf4686f"
+  }
+ },
+ "saved": {
+  "K": 20,
+  "task": 0,
+  "amplitude": 1.39744,
+  "phase": 2.338039,
+  "x": [
+   -5.280047,
+   -3.669491,
+   -3.162645,
+   -2.111819,
+   -1.940121,
+   -1.483009,
+   -1.324428,
+   -1.259927,
+   -0.155033,
+   1.168564,
+   1.309611,
+   1.713479,
+   2.496338,
+   3.515956,
+   3.874231,
+   4.69823,
+   5.380908,
+   5.42475,
+   5.719267,
+   5.975687
+  ],
+  "y_clean": [
+   -1.358739,
+   0.380352,
+   0.985273,
+   1.349559,
+   1.267751,
+   0.878109,
+   0.695421,
+   0.615846,
+   -0.844065,
+   -1.286408,
+   -1.196892,
+   -0.81714,
+   0.220291,
+   1.29097,
+   1.396604,
+   0.984183,
+   0.137737,
+   0.076656,
+   -0.33168,
+   -0.665125
+  ],
+  "z": [
+   -0.375587,
+   -0.306564,
+   1.743061,
+   -2.340926,
+   -0.390076,
+   1.200561,
+   1.284557,
+   -2.018086,
+   0.19334,
+   -0.579952,
+   0.880417,
+   -0.165477,
+   -1.195314,
+   0.414387,
+   -0.559549,
+   -1.636407,
+   0.168119,
+   0.737849,
+   -0.358447,
+   -0.826721
+  ],
+  "curve_label": "1.40 sin(x - 2.34)",
+  "mse_display": {
+   "FuncAttn": [
+    "1.34e-5",
+    "2.75e-5",
+    "9.28e-5",
+    "7.11e-4",
+    "5.82e-3"
+   ],
+   "Intention": [
+    "2.07e-4",
+    "2.29e-4",
+    "3.08e-4",
+    "9.56e-4",
+    "5.79e-3"
+   ]
+  },
+  "mse": {
+   "FuncAttn": [
+    1.3355738701648079e-05,
+    2.7478390620672144e-05,
+    9.283897816203535e-05,
+    0.0007113301544450223,
+    0.005818948615342379
+   ],
+   "Intention": [
+    0.00020663831674028188,
+    0.00022949663980398327,
+    0.00030785464332439005,
+    0.0009559656027704477,
+    0.005791231524199247
+   ]
+  }
+ },
+ "chart": {
+  "K": 20,
+  "mean_mse": {
+   "FuncAttn": [
+    6.186830808251109e-05,
+    8.229574805102402e-05,
+    0.00023977244407990384,
+    0.0020154700738585236,
+    0.017584859248367137
+   ],
+   "Intention": [
+    0.0008571945013874825,
+    0.000879830764578287,
+    0.001057727244663056,
+    0.003070108865525981,
+    0.02074440100393258
+   ]
+  },
+  "mean_display": {
+   "FuncAttn": [
+    "6.19e-5",
+    "8.23e-5",
+    "2.40e-4",
+    "2.02e-3",
+    "1.76e-2"
+   ],
+   "Intention": [
+    "8.57e-4",
+    "8.80e-4",
+    "1.06e-3",
+    "3.07e-3",
+    "2.07e-2"
+   ]
+  },
+  "brackets": [
+   {
+    "sigma": 0.0,
+    "claim": "C3",
+    "label": "13.9"
+   },
+   {
+    "sigma": 0.1,
+    "claim": "C1",
+    "label": "1.52"
+   },
+   {
+    "sigma": 0.3,
+    "claim": "C7",
+    "label": "1.18"
+   }
+  ]
+ },
+ "cells": [
+  {
+   "K": 5,
+   "sigma": 0.0,
+   "ratio": 38.369968031105046,
+   "ci95": [
+    24.802332156195877,
+    65.84374733565714
+   ],
+   "category": "persists",
+   "display": [
+    "38.4",
+    "24.8",
+    "65.8"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.004985971057022677,
+    "Intention": 0.19131155006197514,
+    "Attention": 0.7572827089306448,
+    "Transolver": 1.4467091393255542,
+    "FamilyOLS": 4.3627006240106654e-15
+   }
+  },
+  {
+   "K": 5,
+   "sigma": 0.01,
+   "ratio": 37.76669850717334,
+   "ci95": [
+    24.570819114095304,
+    64.0557028766248
+   ],
+   "category": "persists",
+   "display": [
+    "37.8",
+    "24.6",
+    "64.1"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.0050654797288606805,
+    "Intention": 0.19130644571407948,
+    "Attention": 0.7574997296069632,
+    "Transolver": 1.4467819953381549,
+    "FamilyOLS": 5.589327741925515e-05
+   }
+  },
+  {
+   "K": 5,
+   "sigma": 0.03,
+   "ratio": 33.48324937492138,
+   "ci95": [
+    22.66438186679142,
+    52.744407340170355
+   ],
+   "category": "persists",
+   "display": [
+    "33.5",
+    "22.7",
+    "52.7"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.005734449099819358,
+    "Intention": 0.19200798923704496,
+    "Attention": 0.7583986589515698,
+    "Transolver": 1.4473792721282517,
+    "FamilyOLS": 0.0005030396482498369
+   }
+  },
+  {
+   "K": 5,
+   "sigma": 0.1,
+   "ratio": 15.038945948900725,
+   "ci95": [
+    11.988274850834047,
+    18.873870271789748
+   ],
+   "category": "persists",
+   "display": [
+    "15",
+    "12",
+    "18.9"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.013430366830545609,
+    "Intention": 0.20197856083848456,
+    "Attention": 0.7664226310666709,
+    "Transolver": 1.4542111984326038,
+    "FamilyOLS": 0.005589329570834696
+   }
+  },
+  {
+   "K": 5,
+   "sigma": 0.3,
+   "ratio": 3.6258258487843844,
+   "ci95": [
+    3.1827678738806506,
+    4.138049150747079
+   ],
+   "category": "persists",
+   "display": [
+    "3.63",
+    "3.18",
+    "4.14"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.0813145761089836,
+    "Intention": 0.2948324919388979,
+    "Attention": 0.8308729018450249,
+    "Transolver": 1.5143720233982894,
+    "FamilyOLS": 0.05030396969717333
+   }
+  },
+  {
+   "K": 10,
+   "sigma": 0.0,
+   "ratio": 38.47027755255379,
+   "ci95": [
+    25.401799608723483,
+    55.68741863090488
+   ],
+   "category": "persists",
+   "display": [
+    "38.5",
+    "25.4",
+    "55.7"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.00018391662433017686,
+    "Intention": 0.0070753235845106704,
+    "Attention": 0.1202552890182942,
+    "Transolver": 0.41974385300420547,
+    "FamilyOLS": 3.4302333648966047e-15
+   }
+  },
+  {
+   "K": 10,
+   "sigma": 0.01,
+   "ratio": 30.857272430522144,
+   "ci95": [
+    21.267291434442413,
+    43.03753944620736
+   ],
+   "category": "persists",
+   "display": [
+    "30.9",
+    "21.3",
+    "43"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.00023135678762821498,
+    "Intention": 0.007139039424494285,
+    "Attention": 0.12034518945162927,
+    "Transolver": 0.4197784583309985,
+    "FamilyOLS": 2.1857988876907762e-05
+   }
+  },
+  {
+   "K": 10,
+   "sigma": 0.03,
+   "ratio": 12.872040634499086,
+   "ci95": [
+    10.322685552997635,
+    15.931610466461033
+   ],
+   "category": "persists",
+   "display": [
+    "12.9",
+    "10.3",
+    "15.9"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.0005880337071976101,
+    "Intention": 0.007569193773502775,
+    "Attention": 0.12082674184511416,
+    "Transolver": 0.42020767929674185,
+    "FamilyOLS": 0.00019672192631222524
+   }
+  },
+  {
+   "K": 10,
+   "sigma": 0.1,
+   "ratio": 2.66508667666119,
+   "ci95": [
+    2.371476957767468,
+    3.04434344126244
+   ],
+   "category": "persists",
+   "display": [
+    "2.67",
+    "2.37",
+    "3.04"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.004585270130786739,
+    "Intention": 0.012220142334452249,
+    "Attention": 0.12573912237683543,
+    "Transolver": 0.4254900649377378,
+    "FamilyOLS": 0.0021857991394626576
+   }
+  },
+  {
+   "K": 10,
+   "sigma": 0.3,
+   "ratio": 1.3272395496949756,
+   "ci95": [
+    1.2526877108436656,
+    1.412262716367178
+   ],
+   "category": "tie",
+   "display": [
+    "1.33",
+    "1.25",
+    "1.41"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.03956766705236805,
+    "Intention": 0.05251577260106569,
+    "Attention": 0.16842182098748162,
+    "Transolver": 0.472983536190819,
+    "FamilyOLS": 0.01967219303039255
+   }
+  },
+  {
+   "K": 20,
+   "sigma": 0.0,
+   "ratio": 13.855146971924286,
+   "ci95": [
+    13.374158737622864,
+    14.365387910327861
+   ],
+   "category": "persists",
+   "display": [
+    "13.9",
+    "13.4",
+    "14.4"
+   ],
+   "mean_mse": {
+    "FuncAttn": 6.186830808251109e-05,
+    "Intention": 0.0008571945013874825,
+    "Attention": 0.009393284901856532,
+    "Transolver": 0.09199898944475171,
+    "FamilyOLS": 2.9865501312667138e-15
+   }
+  },
+  {
+   "K": 20,
+   "sigma": 0.01,
+   "ratio": 10.69108411327381,
+   "ci95": [
+    10.299195718435175,
+    11.10492488353475
+   ],
+   "category": "persists",
+   "display": [
+    "10.7",
+    "10.3",
+    "11.1"
+   ],
+   "mean_mse": {
+    "FuncAttn": 8.229574805102402e-05,
+    "Intention": 0.000879830764578287,
+    "Attention": 0.009425191267939226,
+    "Transolver": 0.09206112440730431,
+    "FamilyOLS": 1.0331095276617513e-05
+   }
+  },
+  {
+   "K": 20,
+   "sigma": 0.03,
+   "ratio": 4.411379500767693,
+   "ci95": [
+    4.208165793867541,
+    4.624038018574706
+   ],
+   "category": "persists",
+   "display": [
+    "4.41",
+    "4.21",
+    "4.62"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.00023977244407990384,
+    "Intention": 0.001057727244663056,
+    "Attention": 0.009641984307771054,
+    "Transolver": 0.09244520873685542,
+    "FamilyOLS": 9.297981891585653e-05
+   }
+  },
+  {
+   "K": 20,
+   "sigma": 0.1,
+   "ratio": 1.5232718686060174,
+   "ci95": [
+    1.4599327961346442,
+    1.5900090984149073
+   ],
+   "category": "tie",
+   "display": [
+    "1.52",
+    "1.46",
+    "1.59"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.0020154700738585236,
+    "Intention": 0.003070108865525981,
+    "Attention": 0.012023181266034954,
+    "Transolver": 0.09651754931785399,
+    "FamilyOLS": 0.0010331091297401786
+   }
+  },
+  {
+   "K": 20,
+   "sigma": 0.3,
+   "ratio": 1.1796739860660996,
+   "ci95": [
+    1.133096298919218,
+    1.2279569796606147
+   ],
+   "category": "tie",
+   "display": [
+    "1.18",
+    "1.13",
+    "1.23"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.017584859248367137,
+    "Intention": 0.02074440100393258,
+    "Attention": 0.03365207168355119,
+    "Transolver": 0.13153607609099707,
+    "FamilyOLS": 0.009297982733146339
+   }
+  },
+  {
+   "K": 40,
+   "sigma": 0.0,
+   "ratio": 9.003051294621095,
+   "ci95": [
+    8.865839356477556,
+    9.140130139084294
+   ],
+   "category": "persists",
+   "display": [
+    "9",
+    "8.87",
+    "9.14"
+   ],
+   "mean_mse": {
+    "FuncAttn": 5.8064001715017354e-05,
+    "Intention": 0.0005227531858112684,
+    "Attention": 0.0016294967458184146,
+    "Transolver": 0.03702230579079605,
+    "FamilyOLS": 3.0038055345742693e-15
+   }
+  },
+  {
+   "K": 40,
+   "sigma": 0.01,
+   "ratio": 7.914004623247054,
+   "ci95": [
+    7.758329299566773,
+    8.06830822431041
+   ],
+   "category": "persists",
+   "display": [
+    "7.91",
+    "7.76",
+    "8.07"
+   ],
+   "mean_mse": {
+    "FuncAttn": 6.726528592975001e-05,
+    "Intention": 0.0005323377838320766,
+    "Attention": 0.0016406627855340048,
+    "Transolver": 0.037054937681044973,
+    "FamilyOLS": 4.958919270690561e-06
+   }
+  },
+  {
+   "K": 40,
+   "sigma": 0.03,
+   "ratio": 4.3862429361090545,
+   "ci95": [
+    4.235064364793543,
+    4.5423245212366465
+   ],
+   "category": "persists",
+   "display": [
+    "4.39",
+    "4.24",
+    "4.54"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.00014037460895656296,
+    "Intention": 0.0006157171369447951,
+    "Attention": 0.0017334479722949255,
+    "Transolver": 0.0372947708413185,
+    "FamilyOLS": 4.463028943136913e-05
+   }
+  },
+  {
+   "K": 40,
+   "sigma": 0.1,
+   "ratio": 1.6339615225987494,
+   "ci95": [
+    1.5747089009283983,
+    1.6969924395887162
+   ],
+   "category": "tie",
+   "display": [
+    "1.63",
+    "1.57",
+    "1.7"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.0009706798089346194,
+    "Intention": 0.0015860534585626738,
+    "Attention": 0.0028031650219927542,
+    "Transolver": 0.03996717837851247,
+    "FamilyOLS": 0.0004958922144453673
+   }
+  },
+  {
+   "K": 40,
+   "sigma": 0.3,
+   "ratio": 1.229922084137675,
+   "ci95": [
+    1.1867151780785505,
+    1.2759709708608262
+   ],
+   "category": "tie",
+   "display": [
+    "1.23",
+    "1.19",
+    "1.28"
+   ],
+   "mean_mse": {
+    "FuncAttn": 0.008266599170157861,
+    "Intention": 0.010167272880091331,
+    "Attention": 0.012668986052158288,
+    "Transolver": 0.06331396280019544,
+    "FamilyOLS": 0.004463030207004354
+   }
+  }
+ ],
+ "data_sha256": "e49a11c0530ae27099c571ff859ee822ef067223b319248f2b8190f8ab88cc1a"
+}

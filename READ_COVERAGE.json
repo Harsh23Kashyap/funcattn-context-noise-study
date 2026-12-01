@@ -1,0 +1,68 @@
+{
+  "paper": {
+    "title": "Functional Attention: From Pairwise Affinities to Functional Correspondences",
+    "version": "arXiv 2605.31559v1 (29 May 2026); ICML 2026, PMLR 306",
+    "url": "https://arxiv.org/abs/2605.31559v1",
+    "pdf_sha256": "7b0bec49db1299885de037b15f93ed2092f195ccde12ef1290e37281517a6d4d",
+    "source_bundle_url": "https://arxiv.org/e-print/2605.31559v1",
+    "source_bundle_sha256": "7c8cb75cfa2e9939f96af2fcd59c35e6ad8f1bce351b5d2b4261e76ebbc38cad",
+    "license": "CC BY 4.0 (arXiv abstract page)",
+    "how_read": "Every page of the PDF as extracted text in reading order, cross-checked against all 20 LaTeX files of the source bundle (1,387 lines). Figure pages rendered as images and inspected. Figure 2 (bottom) digitized from the vector file figure/figure7.pdf in the source bundle."
+  },
+  "pages_total": 26,
+  "pages_read": 26,
+  "figures_total": 12,
+  "figures_inspected": [
+    "Figure 1 (p4): architecture overview, FuncAttn block with basis component, basis transform, linear solve for C and inverse transform",
+    "Figure 2 (p6): few-shot sinusoid regression; top: init and trained predictions at context size 4; bottom: MSE against number of observations 5 to 40, log scale; rendered at 250 dpi and digitized from figure7.pdf (sha256 9da3be1a0806431eadfee0dd930b773df4b516ed82a1a1819a4db0944eb745f1)",
+    "Figure 3 (p7): Elasticity and Darcy ground truth and error maps, Transolver against FuncAttn",
+    "Figure 4 (p17): pipeline diagram, Transolver against FuncAttn",
+    "Figure 5 (p18): forward time and peak GPU memory against sequence length for six attention variants",
+    "Figure 6 (p22): condition number during Elasticity training, stabilized pseudo-inverse against transpose",
+    "Figure 7 (p23): condition number during Elasticity training for alpha_init 0, 3, 6; legend checked at 200 dpi, consistent with Table 13",
+    "Figure 8 (p23): learned basis visualizations, FuncAttn, Transolver, FuncAttn with orthogonal basis",
+    "Figure 9 (p24): Darcy and Elasticity predictions and error maps",
+    "Figure 10 (p25): Airfoil and Navier-Stokes predictions and error maps",
+    "Figure 11 (p26): Plasticity predictions and error maps",
+    "Figure 12 (p26): Pipe predictions and error maps"
+  ],
+  "code": {
+    "repo": "https://github.com/xjffff/FUNCATTN",
+    "commit": "e7daa0f71633f9881a23f40f80f20b23928ab5d6",
+    "license": "MIT, Copyright (c) 2026 Jiefang Xiao",
+    "files_read": [
+      {"path": "README.md", "lines": 83},
+      {"path": "requirements.txt", "lines": 15},
+      {"path": "LICENSE", "lines": 20},
+      {"path": "Few-Shot-Regression/README.md", "lines": 59},
+      {"path": "Few-Shot-Regression/data.py", "lines": 40},
+      {"path": "Few-Shot-Regression/models.py", "lines": 226},
+      {"path": "Few-Shot-Regression/trainer.py", "lines": 99},
+      {"path": "Few-Shot-Regression/train.py", "lines": 96},
+      {"path": "Few-Shot-Regression/plot_fig1.py", "lines": 145},
+      {"path": "Few-Shot-Regression/plot_fig2.py", "lines": 124}
+    ],
+    "lines_read_total": 907
+  },
+  "excluded": [
+    {"path": "PDE-StandardBenchmark/", "reason": "Six PDE benchmarks (22 files, 3,182 lines); GPU-scale training (A40, 500 epochs per Table 10) and Google Drive data with no stated license; not the reproduced component"},
+    {"path": "Burgers-Super-Res/", "reason": "Zero-shot super-resolution (11 files, 1,588 lines); needs burgers_data_R10.mat from a Google Drive folder with no stated license; not the reproduced component"},
+    {"path": "RNA-Segmentation/", "reason": "3D point cloud segmentation (11 files, 2,560 lines); separate task and dataset; not the reproduced component"},
+    {"path": "Airfoil-Design-AirfRANS/", "reason": "AirfRANS OOD experiment (24 files, 2,660 lines); about 32,000 mesh points per case, GPU-scale; not the reproduced component"},
+    {"path": "assets/", "reason": "Three PNG images shown in the README; no code"},
+    {"path": ".gitignore", "reason": "Ignore rules only"},
+    {"path": "Hugging Face JayXI/FuncAttn checkpoints", "reason": "PyTorch .pt pickle files for the PDE tasks; package rules allow only safetensors or GGUF, and the sinusoid models train from scratch"}
+  ],
+  "open_questions": [
+    "Figure 2 caption sets k in FuncAttn and the number of Transolver slices to 2 for the top panel, but trainer.py and plot_fig1.py build both with num_groups=8. Which value produced the published top panel?",
+    "Eq. 9 and Proposition 4.3 apply the softmax along the k (basis) dimension, giving a partition of unity at each point. The sinusoid code (FuncAttn._slice and Transolver._slice in models.py) applies the softmax over dim=1, the point dimension. Is that intended for this experiment, and does it change the ranking?",
+    "The sinusoid FuncAttn never projects the queries onto a basis: models.py computes Q Kt^T ((1 - lambda) Kt Kt^T + lambda I)^-1 Vt with Q at the point level and a fixed lambda of 1e-4, while Eq. 8 has Phi [ ... ] Vt and the PDE models learn lambda = sigmoid(alpha). Which formulation does the paper's claim about the sinusoid result refer to?",
+    "Table 8 against the code: the Attention value encoder and decoder are width 128 in the paper but 256 in code; Transolver is MLP(4, 128) in the paper but latent_dim=256 in code; Intention has 8 heads in the paper but the code uses the default of 4; FuncAttn is listed with 8 heads but its forward pass never splits heads.",
+    "plot_fig1.py builds the trained K=4 FuncAttn with ridge=1e-3 while train.py trains it with ridge=1e-4. The ridge is a Python float, not saved in the checkpoint, so the top panel may use a different lambda from training.",
+    "plot_fig1.py draws the FuncAttn init curve from a model built with init_param=False (PyTorch default init), but training starts from init_param=True (normal, std 0.01). The init panel may not show the initialization that was trained.",
+    "Figure 2 (bottom) evaluation: plot_fig2.py samples the K context points from the 200 query points, so the context points are inside the scored set (1,000 episodes per K). trainer.eval_mse samples context and queries independently (200 episodes, K in 5, 10, 20, 40). The published curve matches the plot_fig2.py K grid (5 to 40 in steps of 5).",
+    "Figure 2 shows one curve per method with no error bars, and train.py uses one seed (0). How much does the ordering vary across seeds?",
+    "train.py also defines a fifth model, linear_attention, that the paper does not report.",
+    "The plotting scripts load checkpoints with load_state_dict(strict=False), which ignores missing or unexpected keys. A mismatch between the training and plotting constructors would not raise an error."
+  ]
+}

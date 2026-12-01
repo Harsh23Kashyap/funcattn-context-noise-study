@@ -1,0 +1,5 @@
+attention {'sec_per_step': 0.00985, 'projected_hours_50k': 0.137, 'params': 593409}
+intention {'sec_per_step': 0.02348, 'projected_hours_50k': 0.326, 'params': 3005000}
+funcattn {'sec_per_step': 0.00304, 'projected_hours_50k': 0.042, 'params': 50825}
+transolver {'sec_per_step': 0.00537, 'projected_hours_50k': 0.075, 'params': 199945}
+{"torch": "2.15.0", "threads": 10, "device": "cpu", "models": {"attention": {"sec_per_step": 0.00985, "projected_hours_50k": 0.137, "params": 593409}, "intention": {"sec_per_step": 0.02348, "projected_hours_50k": 0.326, "params": 3005000}, "funcattn": {"sec_per_step": 0.00304, "projected_hours_50k": 0.042, "params": 50825}, "transolver": {"sec_per_step": 0.00537, "projected_hours_50k": 0.075, "params": 199945}}}

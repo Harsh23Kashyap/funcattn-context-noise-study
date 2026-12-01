@@ -1,0 +1,27 @@
+{
+ "model": "transolver",
+ "seed": 0,
+ "iters": 50000,
+ "K": 32,
+ "threads": 2,
+ "config": {
+  "batch_size": 8,
+  "K": 32,
+  "Q": 200,
+  "lr": 0.0001,
+  "ridge": 0.001,
+  "init_param": false
+ },
+ "torch": "2.15.0",
+ "train_seconds": 528.1,
+ "final_loss": 0.07832033187150955,
+ "mean_loss_last_1000": 0.05008338640257716,
+ "upstream_eval_mse": {
+  "5": 1.4854386030777824,
+  "10": 0.37882752002842607,
+  "20": 0.10515737453410111,
+  "40": 0.03888926346309745
+ },
+ "checkpoint": "transolver_k32_seed0.pth",
+ "checkpoint_sha256": "fceb57787fc06af64a44e9897baa05dd6faaf5ce2e3f4462b5d1cfe696502361"
+}

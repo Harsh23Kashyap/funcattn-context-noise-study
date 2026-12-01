@@ -1,0 +1,27 @@
+{
+ "model": "funcattn",
+ "seed": 0,
+ "iters": 30,
+ "K": 32,
+ "threads": 4,
+ "config": {
+  "batch_size": 8,
+  "K": 32,
+  "Q": 200,
+  "lr": 0.0001,
+  "ridge": 0.0001,
+  "init_param": true
+ },
+ "torch": "2.15.0",
+ "train_seconds": 0.1,
+ "final_loss": 5.327388763427734,
+ "mean_loss_last_1000": 4.56862637201945,
+ "upstream_eval_mse": {
+  "5": 4.0391225282801315,
+  "10": 4.476291901592631,
+  "20": 4.23199555415893,
+  "40": 4.431442973436788
+ },
+ "checkpoint": "funcattn_k32_seed0.pth",
+ "checkpoint_sha256": "78576a7c4f8d767c2868b28901987b0335a44954b78e3f8dbbf57d13aed9ef03"
+}

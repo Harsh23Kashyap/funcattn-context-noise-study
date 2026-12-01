@@ -1,0 +1,27 @@
+{
+ "model": "attention",
+ "seed": 0,
+ "iters": 50000,
+ "K": 32,
+ "threads": 3,
+ "config": {
+  "batch_size": 8,
+  "K": 32,
+  "Q": 200,
+  "lr": 0.001,
+  "ridge": 0.001,
+  "init_param": false
+ },
+ "torch": "2.15.0",
+ "train_seconds": 893.6,
+ "final_loss": 0.0033420005347579718,
+ "mean_loss_last_1000": 0.0027293178865802474,
+ "upstream_eval_mse": {
+  "5": 0.7269105524092447,
+  "10": 0.12610725288905086,
+  "20": 0.012569189348769215,
+  "40": 0.0017079774648777856
+ },
+ "checkpoint": "attention_k32_seed0.pth",
+ "checkpoint_sha256": "9afd9190e6eb98eadd987445356b0711bb91a0d6a13474068c0eb9dadc55f28c"
+}

@@ -1,0 +1,1165 @@
+{
+ "meta": {
+  "train_seed": 0,
+  "methods": [
+   "Attention",
+   "Intention",
+   "Transolver",
+   "FuncAttn"
+  ],
+  "sigmas": [
+   0.0,
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "K_grid": [
+   5,
+   10,
+   20,
+   40
+  ],
+  "episodes": 2000,
+  "jacobian_episodes": 500,
+  "M": 200,
+  "cohort_base_seed": 5521,
+  "threads": 8,
+  "torch": "2.15.0",
+  "episode_sha256": {
+   "5": "938220348e24b2d53ecf47809b0668d5a74d0193d8e9791f6c8f25e7b347546c",
+   "10": "f706e9b944a3bdefb1cfb64043f389ddfc7267cb368922c225f592c0f0d2bb79",
+   "20": "adf7e03cac66ab46d7de4b916a0564e65a391c21a23970f607c132733ea28d02",
+   "40": "4967677e63f53712818bf5d12e89193bb1420f362be656b72d6bc6d9efe99c7d"
+  },
+  "linearity_error": {
+   "5": {
+    "Attention": 0.1574223556733387,
+    "Intention": 2.6420313683098692e-12,
+    "Transolver": 3.595399474430064e-16,
+    "FuncAttn": 3.5094297288773627e-16
+   },
+   "10": {
+    "Attention": 0.11536879193928341,
+    "Intention": 2.2729033607156402e-12,
+    "Transolver": 4.254788121290839e-16,
+    "FuncAttn": 3.6092508597220246e-16
+   },
+   "20": {
+    "Attention": 0.09173653516692512,
+    "Intention": 4.695185313160145e-12,
+    "Transolver": 5.057914619525432e-16,
+    "FuncAttn": 4.527886834062007e-16
+   },
+   "40": {
+    "Attention": 0.07557623982974027,
+    "Intention": 9.067894690126446e-12,
+    "Transolver": 6.295740113010159e-16,
+    "FuncAttn": 4.3607620055804693e-16
+   }
+  },
+  "checkpoints": {
+   "Attention": {
+    "file": "results/baseline-dev/checkpoints/attention_k32_seed0.pth",
+    "sha256": "9afd9190e6eb98eadd987445356b0711bb91a0d6a13474068c0eb9dadc55f28c"
+   },
+   "Intention": {
+    "file": "results/baseline-dev/checkpoints/intention_k32_seed0.pth",
+    "sha256": "ca66f48c452e62ac47ef0642efed6d595c5af3579b9bf6933ae82a47ba82b023"
+   },
+   "Transolver": {
+    "file": "results/baseline-dev/checkpoints/transolver_k32_seed0.pth",
+    "sha256": "fceb57787fc06af64a44e9897baa05dd6faaf5ce2e3f4462b5d1cfe696502361"
+   },
+   "FuncAttn": {
+    "file": "results/baseline-dev/checkpoints/funcattn_k32_seed0.pth",
+    "sha256": "522cd1cb830308d6a3ad73af20ef2275882183510a61928d152c49d2aa9425e1"
+   }
+  },
+  "seconds": 303.2
+ },
+ "cells": {
+  "K=5 sigma=0.0": {
+   "mean_mse": {
+    "Attention": 0.7572827089306448,
+    "Intention": 0.19131155006197514,
+    "Transolver": 1.4467091393255542,
+    "FuncAttn": 0.004985971057022677,
+    "FamilyOLS": 4.3627006240106654e-15
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 38.369968031105046,
+    "ci95": [
+     24.802332156195877,
+     65.84374733565714
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1999,
+    "denominator_wins": 1985,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 173581176934957.5,
+    "Intention": 43851633781394.086,
+    "Transolver": 331608621357929.2,
+    "FuncAttn": 1142863443249.295
+   }
+  },
+  "K=5 sigma=0.01": {
+   "mean_mse": {
+    "Attention": 0.7574997296069632,
+    "Intention": 0.19130644571407948,
+    "Transolver": 1.4467819953381549,
+    "FuncAttn": 0.0050654797288606805,
+    "FamilyOLS": 5.589327741925515e-05
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 37.76669850717334,
+    "ci95": [
+     24.570819114095304,
+     64.0557028766248
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1996,
+    "denominator_wins": 1964,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 13552.608910816985,
+    "Intention": 3422.709394532207,
+    "Transolver": 25884.722852908613,
+    "FuncAttn": 90.62770985613433
+   }
+  },
+  "K=5 sigma=0.03": {
+   "mean_mse": {
+    "Attention": 0.7583986589515698,
+    "Intention": 0.19200798923704496,
+    "Transolver": 1.4473792721282517,
+    "FuncAttn": 0.005734449099819358,
+    "FamilyOLS": 0.0005030396482498369
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 33.48324937492138,
+    "ci95": [
+     22.66438186679142,
+     52.744407340170355
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1969,
+    "denominator_wins": 1899,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 1507.6319761079899,
+    "Intention": 381.6955381252241,
+    "Transolver": 2877.266786353596,
+    "FuncAttn": 11.399596671495997
+   }
+  },
+  "K=5 sigma=0.1": {
+   "mean_mse": {
+    "Attention": 0.7664226310666709,
+    "Intention": 0.20197856083848456,
+    "Transolver": 1.4542111984326038,
+    "FuncAttn": 0.013430366830545609,
+    "FamilyOLS": 0.005589329570834696
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 15.038945948900725,
+    "ci95": [
+     11.988274850834047,
+     18.873870271789748
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1931,
+    "denominator_wins": 1705,
+    "p_two_sided": 1.7843789036288616e-280,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 137.12246188986407,
+    "Intention": 36.13645577323178,
+    "Transolver": 260.1763198972423,
+    "FuncAttn": 2.4028582785001085
+   }
+  },
+  "K=5 sigma=0.3": {
+   "mean_mse": {
+    "Attention": 0.8308729018450249,
+    "Intention": 0.2948324919388979,
+    "Transolver": 1.5143720233982894,
+    "FuncAttn": 0.0813145761089836,
+    "FamilyOLS": 0.05030396969717333
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 3.6258258487843844,
+    "ci95": [
+     3.1827678738806506,
+     4.138049150747079
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1841,
+    "denominator_wins": 1388,
+    "p_two_sided": 5.308909320306179e-110,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 16.51704441710717,
+    "Intention": 5.8610183990204066,
+    "Transolver": 30.104423816146355,
+    "FuncAttn": 1.6164643983067764
+   }
+  },
+  "K=10 sigma=0.0": {
+   "mean_mse": {
+    "Attention": 0.1202552890182942,
+    "Intention": 0.0070753235845106704,
+    "Transolver": 0.41974385300420547,
+    "FuncAttn": 0.00018391662433017686,
+    "FamilyOLS": 3.4302333648966047e-15
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 38.47027755255379,
+    "ci95": [
+     25.401799608723483,
+     55.68741863090488
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 2000,
+    "denominator_wins": 1999,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 35057465841516.87,
+    "Intention": 2062636220881.1228,
+    "Transolver": 122365975825337.92,
+    "FuncAttn": 53616359228.58576
+   }
+  },
+  "K=10 sigma=0.01": {
+   "mean_mse": {
+    "Attention": 0.12034518945162927,
+    "Intention": 0.007139039424494285,
+    "Transolver": 0.4197784583309985,
+    "FuncAttn": 0.00023135678762821498,
+    "FamilyOLS": 2.1857988876907762e-05
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 30.857272430522144,
+    "ci95": [
+     21.267291434442413,
+     43.03753944620736
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1988,
+    "denominator_wins": 1962,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 5505.775948983575,
+    "Intention": 326.61007674116087,
+    "Transolver": 19204.807024789025,
+    "FuncAttn": 10.584541374372998
+   }
+  },
+  "K=10 sigma=0.03": {
+   "mean_mse": {
+    "Attention": 0.12082674184511416,
+    "Intention": 0.007569193773502775,
+    "Transolver": 0.42020767929674185,
+    "FuncAttn": 0.0005880337071976101,
+    "FamilyOLS": 0.00019672192631222524
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 12.872040634499086,
+    "ci95": [
+     10.322685552997635,
+     15.931610466461033
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1947,
+    "denominator_wins": 1806,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 614.2006847439325,
+    "Intention": 38.47661475970607,
+    "Transolver": 2136.0490270403993,
+    "FuncAttn": 2.989162002533049
+   }
+  },
+  "K=10 sigma=0.1": {
+   "mean_mse": {
+    "Attention": 0.12573912237683543,
+    "Intention": 0.012220142334452249,
+    "Transolver": 0.4254900649377378,
+    "FuncAttn": 0.004585270130786739,
+    "FamilyOLS": 0.0021857991394626576
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 2.66508667666119,
+    "ci95": [
+     2.371476957767468,
+     3.04434344126244
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1885,
+    "denominator_wins": 1473,
+    "p_two_sided": 1.622504326037263e-139,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 57.52546979579574,
+    "Intention": 5.590697751604188,
+    "Transolver": 194.6611000324291,
+    "FuncAttn": 2.097754568571178
+   }
+  },
+  "K=10 sigma=0.3": {
+   "mean_mse": {
+    "Attention": 0.16842182098748162,
+    "Intention": 0.05251577260106569,
+    "Transolver": 0.472983536190819,
+    "FuncAttn": 0.03956766705236805,
+    "FamilyOLS": 0.01967219303039255
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 1.3272395496949756,
+    "ci95": [
+     1.2526877108436656,
+     1.412262716367178
+    ],
+    "category": "tie (within a factor of 2)"
+   },
+   "sign_test": {
+    "pairs": 1782,
+    "denominator_wins": 1193,
+    "p_two_sided": 3.550375270197799e-47,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 8.56141563511899,
+    "Intention": 2.6695433762738836,
+    "Transolver": 24.043254123222724,
+    "FuncAttn": 2.0113500813680503
+   }
+  },
+  "K=20 sigma=0.0": {
+   "mean_mse": {
+    "Attention": 0.009393284901856532,
+    "Intention": 0.0008571945013874825,
+    "Transolver": 0.09199898944475171,
+    "FuncAttn": 6.186830808251109e-05,
+    "FamilyOLS": 2.9865501312667138e-15
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 13.855146971924286,
+    "ci95": [
+     13.374158737622864,
+     14.365387910327861
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 2000,
+    "denominator_wins": 2000,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 3145195790794.4004,
+    "Intention": 287018286555.2344,
+    "Transolver": 30804435017379.504,
+    "FuncAttn": 20715643589.839993
+   }
+  },
+  "K=20 sigma=0.01": {
+   "mean_mse": {
+    "Attention": 0.009425191267939226,
+    "Intention": 0.000879830764578287,
+    "Transolver": 0.09206112440730431,
+    "FuncAttn": 8.229574805102402e-05,
+    "FamilyOLS": 1.0331095276617513e-05
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 10.69108411327381,
+    "ci95": [
+     10.299195718435175,
+     11.10492488353475
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1974,
+    "denominator_wins": 1932,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 912.3128783132385,
+    "Intention": 85.16335790355338,
+    "Transolver": 8911.07108610907,
+    "FuncAttn": 7.96582993840788
+   }
+  },
+  "K=20 sigma=0.03": {
+   "mean_mse": {
+    "Attention": 0.009641984307771054,
+    "Intention": 0.001057727244663056,
+    "Transolver": 0.09244520873685542,
+    "FuncAttn": 0.00023977244407990384,
+    "FamilyOLS": 9.297981891585653e-05
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 4.411379500767693,
+    "ci95": [
+     4.208165793867541,
+     4.624038018574706
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1937,
+    "denominator_wins": 1792,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 103.69975356154126,
+    "Intention": 11.375879809147207,
+    "Transolver": 994.2502557518969,
+    "FuncAttn": 2.5787579162408294
+   }
+  },
+  "K=20 sigma=0.1": {
+   "mean_mse": {
+    "Attention": 0.012023181266034954,
+    "Intention": 0.003070108865525981,
+    "Transolver": 0.09651754931785399,
+    "FuncAttn": 0.0020154700738585236,
+    "FamilyOLS": 0.0010331091297401786
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 1.5232718686060174,
+    "ci95": [
+     1.4599327961346442,
+     1.5900090984149073
+    ],
+    "category": "tie (within a factor of 2)"
+   },
+   "sign_test": {
+    "pairs": 1799,
+    "denominator_wins": 1378,
+    "p_two_sided": 2.2154121231994786e-118,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 11.63786179012736,
+    "Intention": 2.9717178729202565,
+    "Transolver": 93.42435038022327,
+    "FuncAttn": 1.9508781946060272
+   }
+  },
+  "K=20 sigma=0.3": {
+   "mean_mse": {
+    "Attention": 0.03365207168355119,
+    "Intention": 0.02074440100393258,
+    "Transolver": 0.13153607609099707,
+    "FuncAttn": 0.017584859248367137,
+    "FamilyOLS": 0.009297982733146339
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 1.1796739860660996,
+    "ci95": [
+     1.133096298919218,
+     1.2279569796606147
+    ],
+    "category": "tie (within a factor of 2)"
+   },
+   "sign_test": {
+    "pairs": 1752,
+    "denominator_wins": 1156,
+    "p_two_sided": 2.2847759871900154e-41,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 3.619287392692725,
+    "Intention": 2.231064694278357,
+    "Transolver": 14.146732669451481,
+    "FuncAttn": 1.8912553134433072
+   }
+  },
+  "K=40 sigma=0.0": {
+   "mean_mse": {
+    "Attention": 0.0016294967458184146,
+    "Intention": 0.0005227531858112684,
+    "Transolver": 0.03702230579079605,
+    "FuncAttn": 5.8064001715017354e-05,
+    "FamilyOLS": 3.0038055345742693e-15
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 9.003051294621095,
+    "ci95": [
+     8.865839356477556,
+     9.140130139084294
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 2000,
+    "denominator_wins": 2000,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 542477443051.0409,
+    "Intention": 174030302492.7206,
+    "Transolver": 12325134022380.46,
+    "FuncAttn": 19330146724.443928
+   }
+  },
+  "K=40 sigma=0.01": {
+   "mean_mse": {
+    "Attention": 0.0016406627855340048,
+    "Intention": 0.0005323377838320766,
+    "Transolver": 0.037054937681044973,
+    "FuncAttn": 6.726528592975001e-05,
+    "FamilyOLS": 4.958919270690561e-06
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 7.914004623247054,
+    "ci95": [
+     7.758329299566773,
+     8.06830822431041
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1984,
+    "denominator_wins": 1953,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 330.8508761638969,
+    "Intention": 107.34955637984105,
+    "Transolver": 7472.381714309464,
+    "FuncAttn": 13.564505138714003
+   }
+  },
+  "K=40 sigma=0.03": {
+   "mean_mse": {
+    "Attention": 0.0017334479722949255,
+    "Intention": 0.0006157171369447951,
+    "Transolver": 0.0372947708413185,
+    "FuncAttn": 0.00014037460895656296,
+    "FamilyOLS": 4.463028943136913e-05
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 4.3862429361090545,
+    "ci95": [
+     4.235064364793543,
+     4.5423245212366465
+    ],
+    "category": "denominator better (advantage persists)"
+   },
+   "sign_test": {
+    "pairs": 1935,
+    "denominator_wins": 1831,
+    "p_two_sided": 0.0,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 38.84016873698658,
+    "Intention": 13.795947657736413,
+    "Transolver": 835.6381129606849,
+    "FuncAttn": 3.1452766886584063
+   }
+  },
+  "K=40 sigma=0.1": {
+   "mean_mse": {
+    "Attention": 0.0028031650219927542,
+    "Intention": 0.0015860534585626738,
+    "Transolver": 0.03996717837851247,
+    "FuncAttn": 0.0009706798089346194,
+    "FamilyOLS": 0.0004958922144453673
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 1.6339615225987494,
+    "ci95": [
+     1.5747089009283983,
+     1.6969924395887162
+    ],
+    "category": "tie (within a factor of 2)"
+   },
+   "sign_test": {
+    "pairs": 1829,
+    "denominator_wins": 1494,
+    "p_two_sided": 2.682195115267098e-174,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 5.6527707843285375,
+    "Intention": 3.1983834639077804,
+    "Transolver": 80.5965030590648,
+    "FuncAttn": 1.9574411145379247
+   }
+  },
+  "K=40 sigma=0.3": {
+   "mean_mse": {
+    "Attention": 0.012668986052158288,
+    "Intention": 0.010167272880091331,
+    "Transolver": 0.06331396280019544,
+    "FuncAttn": 0.008266599170157861,
+    "FamilyOLS": 0.004463030207004354
+   },
+   "ordering": [
+    "FuncAttn",
+    "Intention",
+    "Attention",
+    "Transolver"
+   ],
+   "ratio": {
+    "ratio": 1.229922084137675,
+    "ci95": [
+     1.1867151780785505,
+     1.2759709708608262
+    ],
+    "category": "tie (within a factor of 2)"
+   },
+   "sign_test": {
+    "pairs": 1776,
+    "denominator_wins": 1248,
+    "p_two_sided": 4.0745458573191947e-67,
+    "status": "ok"
+   },
+   "ratio_to_family_ols": {
+    "Attention": 2.838651199867608,
+    "Intention": 2.2781098062331377,
+    "Transolver": 14.186317336779268,
+    "FuncAttn": 1.852239126050306
+   }
+  }
+ },
+ "noise_gain": {
+  "FuncAttn": {
+   "K": [
+    5,
+    10,
+    20,
+    40
+   ],
+   "mean_gain": [
+    0.8894746226399741,
+    0.43671617326170065,
+    0.19947115552541242,
+    0.09244730510733834
+   ],
+   "loglog_slope": -1.0929266644549183,
+   "empirical_gain": {
+    "5": {
+     "0.01": 0.7950867183800346,
+     "0.03": 0.8316422697740896,
+     "0.1": 0.844439577352293,
+     "0.3": 0.8480956116884548
+    },
+    "10": {
+     "0.01": 0.4744016329803811,
+     "0.03": 0.4490189809638147,
+     "0.1": 0.4401353506456561,
+     "0.3": 0.4375972269781986
+    },
+    "20": {
+     "0.01": 0.20427439968512928,
+     "0.03": 0.1976712622193253,
+     "0.1": 0.1953601765776012,
+     "0.3": 0.19469989933649587
+    },
+    "40": {
+     "0.01": 0.09201284214732657,
+     "0.03": 0.09145623026838401,
+     "0.1": 0.09126158072196018,
+     "0.3": 0.0912059463160316
+    }
+   }
+  },
+  "Intention": {
+   "K": [
+    5,
+    10,
+    20,
+    40
+   ],
+   "mean_gain": [
+    1.2107216850741866,
+    0.499389856411181,
+    0.22589144017319962,
+    0.1087253022034637
+   ],
+   "loglog_slope": -1.1575859832789963,
+   "empirical_gain": {
+    "5": {
+     "0.01": -0.05104347895662498,
+     "0.03": 0.7738213056331255,
+     "0.1": 1.0667010776509416,
+     "0.3": 1.1502326875213638
+    },
+    "10": {
+     "0.01": 0.6371583998361455,
+     "0.03": 0.5487446544356717,
+     "0.1": 0.5144818749941578,
+     "0.3": 0.5048938779617225
+    },
+    "20": {
+     "0.01": 0.22636263190804576,
+     "0.03": 0.22281415919508166,
+     "0.1": 0.22129143641384982,
+     "0.3": 0.22096896113938996
+    },
+    "40": {
+     "0.01": 0.09584598020808202,
+     "0.03": 0.1032932790372519,
+     "0.1": 0.10633002727514052,
+     "0.3": 0.10716132993644514
+    }
+   }
+  },
+  "Transolver": {
+   "K": [
+    5,
+    10,
+    20,
+    40
+   ],
+   "mean_gain": [
+    0.7704690245800963,
+    0.6002835184215095,
+    0.4329371801449129,
+    0.29513841965772286
+   ],
+   "loglog_slope": -0.4624522017169925,
+   "empirical_gain": {
+    "5": {
+     "0.01": 0.7285601260065278,
+     "0.03": 0.7445920029971711,
+     "0.1": 0.7502059107049596,
+     "0.3": 0.7518098230303903
+    },
+    "10": {
+     "0.01": 0.34605326793057944,
+     "0.03": 0.5153625472626495,
+     "0.1": 0.5746211933532307,
+     "0.3": 0.5915520354068171
+    },
+    "20": {
+     "0.01": 0.6213496255259854,
+     "0.03": 0.49579921344857103,
+     "0.1": 0.4518559873102275,
+     "0.3": 0.4393009627360596
+    },
+    "40": {
+     "0.01": 0.32631890248921436,
+     "0.03": 0.302738945024941,
+     "0.1": 0.2944872587716418,
+     "0.3": 0.29212952232665984
+    }
+   }
+  },
+  "Attention": {
+   "empirical_gain": {
+    "5": {
+     "0.01": 2.170206763184579,
+     "0.03": 1.2399444676944624,
+     "0.1": 0.91399221360261,
+     "0.3": 0.8176688101597798
+    },
+    "10": {
+     "0.01": 0.8990043333506614,
+     "0.03": 0.6349475853555109,
+     "0.1": 0.5483833358541231,
+     "0.3": 0.535183688546527
+    },
+    "20": {
+     "0.01": 0.3190636608269362,
+     "0.03": 0.2763326732383581,
+     "0.1": 0.26298963641784207,
+     "0.3": 0.26954207535216285
+    },
+    "40": {
+     "0.01": 0.11166039715590145,
+     "0.03": 0.11550136275167873,
+     "0.1": 0.11736682761743393,
+     "0.3": 0.12266099229266526
+    }
+   }
+  }
+ },
+ "failures": {
+  "K=5 sigma=0.0 Attention": 0,
+  "K=5 sigma=0.0 Intention": 0,
+  "K=5 sigma=0.0 Transolver": 0,
+  "K=5 sigma=0.0 FuncAttn": 0,
+  "K=5 sigma=0.0 FamilyOLS": 0,
+  "K=5 sigma=0.01 Attention": 0,
+  "K=5 sigma=0.01 Intention": 0,
+  "K=5 sigma=0.01 Transolver": 0,
+  "K=5 sigma=0.01 FuncAttn": 0,
+  "K=5 sigma=0.01 FamilyOLS": 0,
+  "K=5 sigma=0.03 Attention": 0,
+  "K=5 sigma=0.03 Intention": 0,
+  "K=5 sigma=0.03 Transolver": 0,
+  "K=5 sigma=0.03 FuncAttn": 0,
+  "K=5 sigma=0.03 FamilyOLS": 0,
+  "K=5 sigma=0.1 Attention": 0,
+  "K=5 sigma=0.1 Intention": 0,
+  "K=5 sigma=0.1 Transolver": 0,
+  "K=5 sigma=0.1 FuncAttn": 0,
+  "K=5 sigma=0.1 FamilyOLS": 0,
+  "K=5 sigma=0.3 Attention": 0,
+  "K=5 sigma=0.3 Intention": 0,
+  "K=5 sigma=0.3 Transolver": 0,
+  "K=5 sigma=0.3 FuncAttn": 0,
+  "K=5 sigma=0.3 FamilyOLS": 0,
+  "K=10 sigma=0.0 Attention": 0,
+  "K=10 sigma=0.0 Intention": 0,
+  "K=10 sigma=0.0 Transolver": 0,
+  "K=10 sigma=0.0 FuncAttn": 0,
+  "K=10 sigma=0.0 FamilyOLS": 0,
+  "K=10 sigma=0.01 Attention": 0,
+  "K=10 sigma=0.01 Intention": 0,
+  "K=10 sigma=0.01 Transolver": 0,
+  "K=10 sigma=0.01 FuncAttn": 0,
+  "K=10 sigma=0.01 FamilyOLS": 0,
+  "K=10 sigma=0.03 Attention": 0,
+  "K=10 sigma=0.03 Intention": 0,
+  "K=10 sigma=0.03 Transolver": 0,
+  "K=10 sigma=0.03 FuncAttn": 0,
+  "K=10 sigma=0.03 FamilyOLS": 0,
+  "K=10 sigma=0.1 Attention": 0,
+  "K=10 sigma=0.1 Intention": 0,
+  "K=10 sigma=0.1 Transolver": 0,
+  "K=10 sigma=0.1 FuncAttn": 0,
+  "K=10 sigma=0.1 FamilyOLS": 0,
+  "K=10 sigma=0.3 Attention": 0,
+  "K=10 sigma=0.3 Intention": 0,
+  "K=10 sigma=0.3 Transolver": 0,
+  "K=10 sigma=0.3 FuncAttn": 0,
+  "K=10 sigma=0.3 FamilyOLS": 0,
+  "K=20 sigma=0.0 Attention": 0,
+  "K=20 sigma=0.0 Intention": 0,
+  "K=20 sigma=0.0 Transolver": 0,
+  "K=20 sigma=0.0 FuncAttn": 0,
+  "K=20 sigma=0.0 FamilyOLS": 0,
+  "K=20 sigma=0.01 Attention": 0,
+  "K=20 sigma=0.01 Intention": 0,
+  "K=20 sigma=0.01 Transolver": 0,
+  "K=20 sigma=0.01 FuncAttn": 0,
+  "K=20 sigma=0.01 FamilyOLS": 0,
+  "K=20 sigma=0.03 Attention": 0,
+  "K=20 sigma=0.03 Intention": 0,
+  "K=20 sigma=0.03 Transolver": 0,
+  "K=20 sigma=0.03 FuncAttn": 0,
+  "K=20 sigma=0.03 FamilyOLS": 0,
+  "K=20 sigma=0.1 Attention": 0,
+  "K=20 sigma=0.1 Intention": 0,
+  "K=20 sigma=0.1 Transolver": 0,
+  "K=20 sigma=0.1 FuncAttn": 0,
+  "K=20 sigma=0.1 FamilyOLS": 0,
+  "K=20 sigma=0.3 Attention": 0,
+  "K=20 sigma=0.3 Intention": 0,
+  "K=20 sigma=0.3 Transolver": 0,
+  "K=20 sigma=0.3 FuncAttn": 0,
+  "K=20 sigma=0.3 FamilyOLS": 0,
+  "K=40 sigma=0.0 Attention": 0,
+  "K=40 sigma=0.0 Intention": 0,
+  "K=40 sigma=0.0 Transolver": 0,
+  "K=40 sigma=0.0 FuncAttn": 0,
+  "K=40 sigma=0.0 FamilyOLS": 0,
+  "K=40 sigma=0.01 Attention": 0,
+  "K=40 sigma=0.01 Intention": 0,
+  "K=40 sigma=0.01 Transolver": 0,
+  "K=40 sigma=0.01 FuncAttn": 0,
+  "K=40 sigma=0.01 FamilyOLS": 0,
+  "K=40 sigma=0.03 Attention": 0,
+  "K=40 sigma=0.03 Intention": 0,
+  "K=40 sigma=0.03 Transolver": 0,
+  "K=40 sigma=0.03 FuncAttn": 0,
+  "K=40 sigma=0.03 FamilyOLS": 0,
+  "K=40 sigma=0.1 Attention": 0,
+  "K=40 sigma=0.1 Intention": 0,
+  "K=40 sigma=0.1 Transolver": 0,
+  "K=40 sigma=0.1 FuncAttn": 0,
+  "K=40 sigma=0.1 FamilyOLS": 0,
+  "K=40 sigma=0.3 Attention": 0,
+  "K=40 sigma=0.3 Intention": 0,
+  "K=40 sigma=0.3 Transolver": 0,
+  "K=40 sigma=0.3 FuncAttn": 0,
+  "K=40 sigma=0.3 FamilyOLS": 0
+ },
+ "primary": {
+  "cell": "K=20 sigma=0.1",
+  "numerator": "Intention",
+  "denominator": "FuncAttn",
+  "ratio": 1.5232718686060174,
+  "ci95": [
+   1.4599327961346442,
+   1.5900090984149073
+  ],
+  "category": "tie (within a factor of 2)",
+  "nonfinite_fraction": 0.0,
+  "outcome": "tie (within a factor of 2)"
+ },
+ "mechanism": {
+  "rule": "pooling if slope(FuncAttn) < slope(Intention) - 0.5 and g(FuncAttn) < g(Intention) at K = 20; amplification if g(FuncAttn) > g(Intention) at every K; otherwise mixed; mixed whenever the linearity error of either model exceeds the limit",
+  "worst_linearity_error": 9.067894690126446e-12,
+  "verdict": "mixed"
+ },
+ "dev_consistency": {
+  "K=5": {
+   "Attention": {
+    "cohort": 0.7572827089306448,
+    "dev": 0.8299656551819935,
+    "ratio": 0.9124265615118604,
+    "within_factor_2": true
+   },
+   "Intention": {
+    "cohort": 0.19131155006197514,
+    "dev": 0.2235474403890521,
+    "ratio": 0.8557984369180204,
+    "within_factor_2": true
+   },
+   "Transolver": {
+    "cohort": 1.4467091393255542,
+    "dev": 1.5347353090600226,
+    "ratio": 0.9426440707952555,
+    "within_factor_2": true
+   },
+   "FuncAttn": {
+    "cohort": 0.004985971057022677,
+    "dev": 0.005647589093205049,
+    "ratio": 0.8828494734189489,
+    "within_factor_2": true
+   }
+  },
+  "K=10": {
+   "Attention": {
+    "cohort": 0.1202552890182942,
+    "dev": 0.10314906771884853,
+    "ratio": 1.1658398052231724,
+    "within_factor_2": true
+   },
+   "Intention": {
+    "cohort": 0.0070753235845106704,
+    "dev": 0.00659427880760586,
+    "ratio": 1.0729488077376972,
+    "within_factor_2": true
+   },
+   "Transolver": {
+    "cohort": 0.41974385300420547,
+    "dev": 0.38554311918759776,
+    "ratio": 1.0887079346369202,
+    "within_factor_2": true
+   },
+   "FuncAttn": {
+    "cohort": 0.00018391662433017686,
+    "dev": 0.00013165462203190259,
+    "ratio": 1.3969629132018635,
+    "within_factor_2": true
+   }
+  },
+  "K=20": {
+   "Attention": {
+    "cohort": 0.009393284901856532,
+    "dev": 0.010680131266760326,
+    "ratio": 0.8795102482580122,
+    "within_factor_2": true
+   },
+   "Intention": {
+    "cohort": 0.0008571945013874825,
+    "dev": 0.0008753648183125051,
+    "ratio": 0.9792425780144435,
+    "within_factor_2": true
+   },
+   "Transolver": {
+    "cohort": 0.09199898944475171,
+    "dev": 0.1007539259751029,
+    "ratio": 0.913105752995525,
+    "within_factor_2": true
+   },
+   "FuncAttn": {
+    "cohort": 6.186830808251109e-05,
+    "dev": 6.630901845898052e-05,
+    "ratio": 0.9330300692172588,
+    "within_factor_2": true
+   }
+  },
+  "K=40": {
+   "Attention": {
+    "cohort": 0.0016294967458184146,
+    "dev": 0.001683165714225197,
+    "ratio": 0.9681142694666357,
+    "within_factor_2": true
+   },
+   "Intention": {
+    "cohort": 0.0005227531858112684,
+    "dev": 0.0005157995400581399,
+    "ratio": 1.0134812949859258,
+    "within_factor_2": true
+   },
+   "Transolver": {
+    "cohort": 0.03702230579079605,
+    "dev": 0.035787831471479875,
+    "ratio": 1.034494247585243,
+    "within_factor_2": true
+   },
+   "FuncAttn": {
+    "cohort": 5.8064001715017354e-05,
+    "dev": 5.791474096207594e-05,
+    "ratio": 1.0025772497720253,
+    "within_factor_2": true
+   }
+  }
+ },
+ "inputs": {
+  "per-episode.json.gz": "604815f5e189aedd0d9d3f5889ae2f1ea6c19284ab8e3d110fef5f116f275d22"
+ }
+}

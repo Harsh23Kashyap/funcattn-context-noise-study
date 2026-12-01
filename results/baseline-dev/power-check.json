@@ -1,0 +1,329 @@
+{
+ "input": {
+  "eval-paired.json": "a9a0789738b43cd2f0fa1a0abcee4c7a9acec2cd0c31351159ed8595c5baedb6"
+ },
+ "dev_episodes": 1000,
+ "cohort_episodes": 2000,
+ "ordering": [
+  {
+   "K": 5,
+   "mean_mse": {
+    "Attention": 0.8299656551819935,
+    "Intention": 0.2235474403890521,
+    "Transolver": 1.5347353090600226,
+    "FuncAttn": 0.005647589093205049,
+    "FamilyOLS": 4.389530686610942e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 39.58280900039547,
+    "ci95": [
+     22.228415150185082,
+     97.46463118969156
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 3.7127048009923884,
+    "ci95": [
+     3.196306956810807,
+     4.396716271419338
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.2258068869023408,
+    "other_over_Intention": 0.049412648602598946
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 10,
+   "mean_mse": {
+    "Attention": 0.10314906771884853,
+    "Intention": 0.00659427880760586,
+    "Transolver": 0.38554311918759776,
+    "FuncAttn": 0.00013165462203190259,
+    "FamilyOLS": 3.406024148164585e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 50.08771212003428,
+    "ci95": [
+     38.221055250789036,
+     65.89148242330303
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 15.642206028637446,
+    "ci95": [
+     14.24371820769267,
+     17.33710282369381
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.08244805316123434,
+    "other_over_Intention": 0.030457210831673624
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 15,
+   "mean_mse": {
+    "Attention": 0.028789690535517366,
+    "Intention": 0.0016477804576293237,
+    "Transolver": 0.18135910971614794,
+    "FuncAttn": 8.315915694365117e-05,
+    "FamilyOLS": 3.0638146904658e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 19.81478069511772,
+    "ci95": [
+     15.960017983045526,
+     24.04738053252959
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 17.47179996110486,
+    "ci95": [
+     15.398276807695716,
+     19.612499249144054
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.06623261569052466,
+    "other_over_Intention": 0.038130984868374795
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 20,
+   "mean_mse": {
+    "Attention": 0.010680131266760326,
+    "Intention": 0.0008753648183125051,
+    "Transolver": 0.1007539259751029,
+    "FuncAttn": 6.630901845898052e-05,
+    "FamilyOLS": 3.0768628937301204e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 13.201293559397433,
+    "ci95": [
+     12.63818728971533,
+     13.747308668221658
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 12.200777371141184,
+    "ci95": [
+     10.330152466942502,
+     14.538317347165286
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.012950792468591245,
+    "other_over_Intention": 0.052681877897061954
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 25,
+   "mean_mse": {
+    "Attention": 0.0051859092909908215,
+    "Intention": 0.0005942431067646226,
+    "Transolver": 0.06449144161512595,
+    "FuncAttn": 5.905196539525548e-05,
+    "FamilyOLS": 2.9617352752475157e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 10.063053833807993,
+    "ci95": [
+     9.734318189224249,
+     10.413804758603202
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 8.726915351573343,
+    "ci95": [
+     7.779635935749966,
+     9.838684527024839
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.010477757669449606,
+    "other_over_Intention": 0.036983931759126
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 30,
+   "mean_mse": {
+    "Attention": 0.0030096793761786103,
+    "Intention": 0.0005202767321973738,
+    "Transolver": 0.04909554362202471,
+    "FuncAttn": 5.978710529319642e-05,
+    "FamilyOLS": 2.996754989967154e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 8.70215625335819,
+    "ci95": [
+     8.495920992058197,
+     8.90834770686246
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 5.784766432793019,
+    "ci95": [
+     5.298511366230558,
+     6.349084589177105
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.007080622242636963,
+    "other_over_Intention": 0.027502548549543752
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 35,
+   "mean_mse": {
+    "Attention": 0.002220102141958705,
+    "Intention": 0.00047732918507801967,
+    "Transolver": 0.039945272230310365,
+    "FuncAttn": 5.5738721424731356e-05,
+    "FamilyOLS": 2.7427263694702552e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 8.563690965222392,
+    "ci95": [
+     8.38908851545823,
+     8.752565863270652
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 4.651092393597991,
+    "ci95": [
+     4.278161491379218,
+     5.08376074373245
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.006569771807953862,
+    "other_over_Intention": 0.026870062262809337
+   },
+   "ordering_resolved_at_cohort_size": true
+  },
+  {
+   "K": 40,
+   "mean_mse": {
+    "Attention": 0.001683165714225197,
+    "Intention": 0.0005157995400581399,
+    "Transolver": 0.035787831471479875,
+    "FuncAttn": 5.791474096207594e-05,
+    "FamilyOLS": 2.9861335393842925e-15
+   },
+   "paper_order_holds": true,
+   "Intention_over_FuncAttn": {
+    "ratio": 8.906187466087411,
+    "ci95": [
+     8.715820794814508,
+     9.10857255692993
+    ]
+   },
+   "best_of_attention_transolver_over_Intention": {
+    "method": "Attention",
+    "ratio": 3.2632167799829253,
+    "ci95": [
+     3.0692578436228772,
+     3.482722254779106
+    ]
+   },
+   "cohort_projected_ci95_halfwidth_log10": {
+    "Intention_over_FuncAttn": 0.006973393528296828,
+    "other_over_Intention": 0.01946203956268265
+   },
+   "ordering_resolved_at_cohort_size": true
+  }
+ ],
+ "primary_proxy": {
+  "cell": "K=20, sigma=0 (development slice; noisy cells are not looked at before the seal)",
+  "ratio": 13.201293559397433,
+  "se_log10_at_cohort": 0.006607547177852676,
+  "mde_log10_at_cohort": 0.01851160506026439,
+  "mde_factor_at_cohort": 1.0435460176157776,
+  "mde_factor_if_sd_triples": 1.1364093941798612,
+  "decision_margin_log10": 0.3010299956639812,
+  "resolvable": true,
+  "discordant_pairs_dev": 1000,
+  "discordant_pairs_projected": 2000,
+  "discordant_floor": 200
+ },
+ "tail_share_top5pct": {
+  "5": {
+   "Attention": 0.3975427096332219,
+   "Intention": 0.6976076846496228,
+   "Transolver": 0.319792088210914,
+   "FuncAttn": 0.9120321923169685,
+   "FamilyOLS": 0.22089888759737306
+  },
+  "10": {
+   "Attention": 0.4838386001828116,
+   "Intention": 0.4531047086944665,
+   "Transolver": 0.29892096362058196,
+   "FuncAttn": 0.4573134768960665,
+   "FamilyOLS": 0.1876423547342066
+  },
+  "15": {
+   "Attention": 0.43360196561893716,
+   "Intention": 0.2677958213951648,
+   "Transolver": 0.2959260415805853,
+   "FuncAttn": 0.3417589742277769,
+   "FamilyOLS": 0.18105264974598514
+  },
+  "20": {
+   "Attention": 0.44784001741546325,
+   "Intention": 0.20573886093649507,
+   "Transolver": 0.2862013890740169,
+   "FuncAttn": 0.19955922992583155,
+   "FamilyOLS": 0.17068482380966826
+  },
+  "25": {
+   "Attention": 0.37672595410382903,
+   "Intention": 0.1895143920053727,
+   "Transolver": 0.2438907614212298,
+   "FuncAttn": 0.17600322631561047,
+   "FamilyOLS": 0.17624497816587723
+  },
+  "30": {
+   "Attention": 0.30364506350040243,
+   "Intention": 0.16317624515352513,
+   "Transolver": 0.22744850365481195,
+   "FuncAttn": 0.17110083850425717,
+   "FamilyOLS": 0.17455005671478513
+  },
+  "35": {
+   "Attention": 0.29714328810747637,
+   "Intention": 0.1646178635523744,
+   "Transolver": 0.2152748246942266,
+   "FuncAttn": 0.16468966843611077,
+   "FamilyOLS": 0.18115097425986748
+  },
+  "40": {
+   "Attention": 0.24668366521318227,
+   "Intention": 0.1632881582405425,
+   "Transolver": 0.20166800751655417,
+   "FuncAttn": 0.1682713968505249,
+   "FamilyOLS": 0.17159491359610077
+  }
+ },
+ "design_ok": true
+}

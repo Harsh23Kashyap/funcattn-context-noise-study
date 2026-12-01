@@ -1,0 +1,11 @@
+# Structural numbers on the page that are not results.
+# Publication year (ICML 2026) and the arXiv identifier 2605.31559v1.
+2026
+2605
+# Section 5.1 of the paper, where the sine task is described.
+5.1
+# Last task index in the bench (tasks 0 to 1999).
+1999
+# License versions: SIL Open Font License 1.1, CC BY 4.0.
+1.1
+4.0
