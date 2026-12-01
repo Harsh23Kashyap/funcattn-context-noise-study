@@ -1,6 +1,6 @@
 # Paper selection
 
-Checked 2026-12-01. Ten candidates from 2023 on, all listed on the professor's publications page (https://www.guandaoyang.com/publications/). Authorship was checked three ways: the paper's own author block (arXiv PDF or source), the co-author overlap with his Ph.D. advisors and postdoc hosts named on the UT ECE faculty page (Belongie, Hariharan, Guibas, Wetzstein), and his own list. Licenses were read from the LICENSE file at the repository's default branch, with the HEAD commit recorded. An earlier eligibility pre-screen was re-verified claim by claim; the corrections are noted inline.
+Checked 2026-12-01. Ten candidates from 2023 on, all listed on the professor's publications page (https://www.guandaoyang.com/publications/). Authorship was checked three ways: the paper's own author block (arXiv PDF or source), the co-author overlap with his Ph.D. advisors and postdoc hosts named on the UT ECE faculty page (Belongie, Hariharan, Guibas, Wetzstein), and his own list. Licenses were read from the LICENSE file at the repository's default branch, with the HEAD commit recorded. An earlier eligibility preliminary review was re-verified claim by claim; the corrections are noted inline.
 
 Feasibility gate (hard): authorship, open-access text, artifact (runnable or reimplementable), licensed data, compute fit on a CPU-only Apple laptop with free tools, and a scale at which the paper's effect should still show. Substance scores (out of 100) are given only to candidates that pass the gate.
 
@@ -26,7 +26,7 @@ No candidate was named by the professor, so the ranking below decides.
 - Authors: Aditya Chetan, Guandao Yang, Zichen Wang, Steve Marschner, Bharath Hariharan. Yang is 2 of 5. Author block: Cornell University (his Cornell address). Hariharan was his Ph.D. advisor.
 - Open access: https://arxiv.org/abs/2312.05984
 - Code: https://github.com/justachetan/hnf-derivatives, MIT ("Copyright (c) 2023 Aditya Chetan"), HEAD d218619 (2025-06-05).
-- Data: `data/armadillo.obj` and `data/sphere.obj` in the repository. The pre-screen attributes the armadillo to the Stanford 3D Scanning Repository; I did not re-check those terms in this stage. The sphere is synthetic and has exact derivatives.
+- Data: `data/armadillo.obj` and `data/sphere.obj` in the repository. The preliminary review attributes the armadillo to the Stanford 3D Scanning Repository; I did not re-check those terms in this stage. The sphere is synthetic and has exact derivatives.
 - Gate: authorship pass; access pass; artifact conditional: `setup/README.md` installs tiny-cuda-nn from its git source and `jax[cuda]`, neither of which runs on a CPU-only Mac, so the hash-grid field would have to be reimplemented in pure PyTorch and the baseline would not be the authors' code; data pass with the caveat above; compute fit pass after reimplementation (one shape); scale pass.
 - Substance: scientific value 22/30, centrality 18/25, headroom 14/20, scale invariance 11/15, application and fit 5/10. Total 70. Centrality is higher than C1 because he is second author and neural-field geometry has been his line of work since 2021. Scale invariance is lower because a PyTorch hash grid differs from tiny-cuda-nn (precision, hashing), so a mismatch with the paper's numbers would be hard to attribute.
 
@@ -36,7 +36,7 @@ No candidate was named by the professor, so the ranking below decides.
 - Authors: Jiahe Huang, Guandao Yang, Zichen Wang, Jeong Joon Park. Yang is 2 of 4. Author block: Stanford University for Yang, University of Michigan for the others.
 - Code: https://github.com/jhhuangchloe/DiffusionPDE and https://github.com/generativepde/DiffusionPDE, both HEAD 1e2bc8b with the same LICENSE: CC BY-NC-SA 4.0 ("Attribution-NonCommercial-ShareAlike 4.0 International"), copyright 2024 the four authors.
 - Data: training sets, test sets and pretrained models on Google Drive (README); no separate data license found.
-- Gate: authorship pass; access pass; artifact pass for non-commercial use, with share-alike terms on any derived code; data unclear; compute fit marginal: training uses `torchrun --nproc_per_node=3`, and inference runs a guided diffusion sampler per instance. The pre-screen reported 2,000 guided steps per instance and a float64 sampler; I did not re-check either in this stage.
+- Gate: authorship pass; access pass; artifact pass for non-commercial use, with share-alike terms on any derived code; data unclear; compute fit marginal: training uses `torchrun --nproc_per_node=3`, and inference runs a guided diffusion sampler per instance. The preliminary review reported 2,000 guided steps per instance and a float64 sampler; I did not re-check either in this stage.
 - Substance: scientific value 23/30, centrality 18/25, headroom 13/20, scale invariance 4/15, application and fit 5/10. Total 63. Only a few instances would fit the budget, far below the test sets behind its claims.
 
 ## C4. MeshFlow: Mesh Generation with Equivariant Flow Matching
