@@ -120,24 +120,12 @@ function validPrefs(p: BenchPrefs): BenchPrefs {
   return { K, task, a, b };
 }
 
-async function ensureCases(K: number): Promise<CaseFile | undefined> {
-  if (caseFiles.has(K)) return caseFiles.get(K);
-  const benchStatus = $("#bench-status"), benchError = $("#bench-error");
-  benchStatus.setAttribute("aria-busy", "true");
-  benchStatus.textContent = `Loading the task file for K = ${K}`;
-  benchError.hidden = true;
-  try {
-    const file = await loadCases(data.cases[String(K)].file, K);
-    caseFiles.set(K, file);
-    benchStatus.textContent = "";
-    return file;
-  } catch {
-    benchStatus.textContent = "";
-    benchError.hidden = false;
-    return undefined;
-  } finally {
-    benchStatus.setAttribute("aria-busy", "false");
-  }
+async function ensureCases(K: number): Promise<CaseFile> {
+  const cached = caseFiles.get(K);
+  if (cached) return cached;
+  const file = await loadCases(data.cases[String(K)].file, K);
+  caseFiles.set(K, file);
+  return file;
 }
 
 function renderBench(file: CaseFile): void {
@@ -169,8 +157,27 @@ function renderBench(file: CaseFile): void {
 }
 
 async function updateBench(): Promise<void> {
-  const file = await ensureCases(bench.K);
-  if (file) renderBench(file);
+  const K = bench.K;
+  const benchStatus = $("#bench-status"), benchError = $("#bench-error");
+  const exportButton = $<HTMLButtonElement>("#export");
+  exportButton.disabled = true;
+  benchStatus.setAttribute("aria-busy", "true");
+  benchStatus.textContent = `Loading the task file for K = ${K}`;
+  benchError.hidden = true;
+  try {
+    const file = await ensureCases(K);
+    if (bench.K !== K) return;
+    renderBench(file);
+    benchStatus.textContent = "";
+    exportButton.disabled = false;
+  } catch {
+    if (bench.K === K) {
+      benchStatus.textContent = "";
+      benchError.hidden = false;
+    }
+  } finally {
+    if (bench.K === K) benchStatus.setAttribute("aria-busy", "false");
+  }
 }
 
 let benchWired = false;
