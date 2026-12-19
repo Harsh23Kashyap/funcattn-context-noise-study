@@ -190,6 +190,12 @@ function setupBench(): void {
   const aSel = $<HTMLSelectElement>("#bench-a"), bSel = $<HTMLSelectElement>("#bench-b");
   methodOptions(aSel, bench.a);
   methodOptions(bSel, bench.b);
+  const syncComparisonOptions = () => {
+    for (const option of Array.from(bSel.options)) {
+      option.disabled = option.value === aSel.value;
+    }
+  };
+  syncComparisonOptions();
   kSel.value = String(bench.K);
   taskIn.value = String(bench.task);
   const setTask = (t: number) => { bench.task = Math.max(0, Math.min(1999, Math.round(Number.isFinite(t) ? t : 0))); taskIn.value = String(bench.task); void updateBench(); };
@@ -200,7 +206,9 @@ function setupBench(): void {
   $("#bench-next").addEventListener("click", () => setTask(bench.task + 1));
   const pick = () => {
     if (aSel.value === bSel.value) bSel.value = data.methods.find((m) => m !== aSel.value)!;
-    bench.a = aSel.value; bench.b = bSel.value; void updateBench();
+    bench.a = aSel.value; bench.b = bSel.value;
+    syncComparisonOptions();
+    void updateBench();
   };
   aSel.addEventListener("change", pick);
   bSel.addEventListener("change", pick);
