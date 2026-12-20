@@ -283,3 +283,18 @@ window.addEventListener("resize", () => {
 
 $("#retry").addEventListener("click", () => void start());
 void start();
+
+function revealLinkedSection(): void {
+  let id: string;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+    if (node instanceof HTMLDetailsElement) node.open = true;
+  }
+  if (target.closest("summary")) target.closest("details")?.setAttribute("open", "");
+  requestAnimationFrame(() => target.scrollIntoView());
+}
+window.addEventListener("hashchange", revealLinkedSection);
+revealLinkedSection();

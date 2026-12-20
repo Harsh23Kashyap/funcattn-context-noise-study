@@ -7,8 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>FuncAttn's lead when the context values carry noise</title>
   <meta name="description" content="An independent check of whether Functional Attention's lead over Intention on the paper's few-shot sine task holds when Gaussian noise is added to the context values.">
-<link rel="stylesheet" href="/mobile-case-access.css">
-<script defer src="/mobile-case-access.js" data-case-href="#bench" data-case-label="Open the case bench"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,21 +18,26 @@
     <div id="app">
       <section class="first" aria-labelledby="title">
         <div class="lead-col">
-          <h1 id="title">Does FuncAttn keep its lead when the context values carry noise?</h1>
+          <h1 id="title">FuncAttn under noisy context</h1>
+          <p class="actions opening-action"><a class="btn primary" href="#bench">Compare a saved task <span aria-hidden="true">↗</span></a></p>
+          <details class="disclosure opening-question"><summary>What did we test?</summary><div class="disclosure-body">
           <p class="question">In the paper's few-shot sine task a model reads K points of a curve and predicts the whole curve. We added Gaussian noise to the values of those points and asked whether FuncAttn's advantage over Intention, the strongest baseline in the paper's Figure 2, survives.</p>
+          </div></details>
           <h2 class="kicker" id="primary">Primary result at noise 0.1 on 20 context points</h2>
           <p class="claim"><span data-claim="C1"></span> <span class="cid">C1</span></p>
           <p class="claim"><span data-claim="C2"></span> <span class="cid">C2</span></p>
           <p class="claim"><span data-claim="C4"></span> <span class="cid">C4</span></p>
           <p class="claim note"><span data-claim="C20"></span> <span class="cid">C20</span></p>
+          <details class="disclosure control-detail"><summary>Control: the same tasks, without noise</summary><div class="disclosure-body">
           <h2 class="kicker" id="control">Control: Intention at 20 context points, with and without noise</h2>
           <p class="claim"><span data-claim="C22"></span> <span class="cid">C22</span></p>
           <p class="claim"><span data-claim="C3"></span> <span class="cid">C3</span></p>
+          </div></details>
         </div>
         <div class="figure-col">
           <figure class="panel saved" aria-labelledby="saved-title">
             <h2 id="saved-title" class="fig-title">Saved task 0 at 20 context points, at each noise level</h2>
-            <p class="fig-note"><span data-claim="C23"></span> <span class="cid">C23</span></p>
+
             <div class="plot-box">
               <div id="saved-plot" class="plot" role="img" aria-label="The saved task's true curve with its 20 context points and the noise added to each"></div>
               <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
@@ -42,6 +46,7 @@
               <p>The saved results could not be loaded, so the figures, the tables and the case bench are empty. The text on this page does not depend on them.</p>
               <button id="retry" type="button" class="btn">Retry</button>
             </div>
+            <p class="fig-note">One task, selected by position rather than by outcome. Change the noise to see what the models read.</p>
             <ul class="key" aria-label="Key">
               <li><svg viewBox="0 0 28 12" aria-hidden="true" class="key-mark"><path d="M1 6 H27" class="k-true"/></svg>True curve</li>
               <li><svg viewBox="0 0 28 16" aria-hidden="true" class="key-mark"><circle cx="8" cy="12" r="3.2" class="k-ring"/><path d="M8 9 V3" class="k-stem"/><circle cx="8" cy="3" r="1.8" class="k-dot"/></svg>Context point and the value read under noise</li>
@@ -60,6 +65,9 @@
               <button type="button" class="btn quiet" id="reset">Reset</button>
               <span id="playstate" class="playstate">Not started</span>
             </div>
+            <details class="disclosure saved-detail"><summary>How this example was selected</summary><div class="disclosure-body">
+            <p class="fig-note"><span data-claim="C23"></span> <span class="cid">C23</span></p>
+            </div></details>
             <p class="actions"><a class="btn primary" href="#bench" id="open-bench">Open the case bench</a></p>
           </figure>
           <figure class="panel gap" aria-labelledby="gap-title">
@@ -70,8 +78,73 @@
         </div>
       </section>
 
+      <section class="bench" id="bench" aria-labelledby="bench-title" tabindex="-1">
+        <p class="half-label">Our study, application</p>
+        <h2 id="bench-title">Case bench: any of the 8,000 evaluation tasks</h2>
+        <p class="prose">Choose a task and two methods. Compare their errors across the noise levels, then export the saved record.</p>
+        <details class="disclosure bench-provenance"><summary>What is in the case bench?</summary><div class="disclosure-body">
+        <p class="claim"><span data-claim="C24"></span> <span class="cid">C24</span></p>
+        </div></details>
+        <form class="bench-controls" id="bench-form">
+          <div class="field">
+            <label for="bench-k">Context points, K</label>
+            <select id="bench-k">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="40">40</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bench-task">Task, 0 to 1999</label>
+            <div class="stepper">
+              <button type="button" class="btn" id="bench-prev" aria-label="Previous task">Previous</button>
+              <input id="bench-task" type="number" inputmode="numeric" min="0" max="1999" step="1" value="0">
+              <button type="button" class="btn" id="bench-next" aria-label="Next task">Next</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bench-a">Compare</label>
+            <select id="bench-a"></select>
+          </div>
+          <div class="field">
+            <label for="bench-b">with another method</label>
+            <select id="bench-b"></select>
+          </div>
+        </form>
+        <p id="bench-status" class="bench-status" role="status" aria-live="polite"></p>
+        <div id="bench-error" class="error" hidden>
+          <p>This K's task file could not be loaded, so the bench is empty. The rest of the page does not depend on it.</p>
+          <button id="bench-retry" type="button" class="btn">Retry the task file</button>
+        </div>
+        <div class="bench-body">
+          <figure class="panel task">
+            <h3 id="case-title" class="fig-title">Task</h3>
+            <div id="case-plot" class="plot" role="img" aria-label="The selected task's true curve"></div>
+            <p id="case-curve" class="fig-note"></p>
+          </figure>
+          <div class="ladder-wrap">
+            <p class="scroll-hint" hidden>Scroll sideways to see every column</p>
+            <div class="scroll-region" role="region" aria-labelledby="ladder-caption" tabindex="0">
+              <table class="data ladder" id="ladder">
+                <caption id="ladder-caption">This task's mean squared error at each noise level</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Noise 0</th><th scope="col">0.01</th><th scope="col">0.03</th><th scope="col">0.1</th><th scope="col">0.3</th></tr></thead>
+                <tbody id="ladder-body"></tbody>
+              </table>
+            </div>
+            <p id="compare-summary" class="compare-summary"></p>
+            <div class="export-row">
+              <button type="button" class="btn primary" id="export">Export this task as JSON</button>
+              <span id="export-status" class="export-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="fig-note">The export carries the package version, the data sha256, the claim ids and every value with its source. <code>website/tools/check_case_export.py</code> compares each value with the run's per-episode file.</p>
+          </div>
+        </div>
+      </section>
+
+
       <section class="did" aria-labelledby="did-title">
-        <h2 id="did-title">What this study did</h2>
+        <details class="section-detail"><summary><h2 id="did-title">What this study did</h2></summary><div class="section-body">
         <div class="stack-grid">
           <div class="did-item">
             <h3>Reproduced, without noise</h3>
@@ -86,11 +159,12 @@
             <p>Pick any evaluation task, see its curve and every method's error at every noise level, compare two methods and export a record that a script checks against the run's raw file.</p>
           </div>
         </div>
+        </div></details>
       </section>
 
       <section class="half" aria-labelledby="paper-title">
         <p class="half-label">The paper</p>
-        <h2 id="paper-title">Functional Attention, as published</h2>
+        <details class="section-detail"><summary><h2 id="paper-title">Functional Attention, as published</h2></summary><div class="section-body">
         <h3>What it set out to do</h3>
         <p class="prose">Softmax attention computes an affinity between every pair of tokens. The paper argues that when the tokens are samples of a function, such as points on a curve or a field on a mesh, what matters is the linear operator that attention induces between function spaces. Functional Attention, FuncAttn for short, estimates that operator directly, as a small matrix between learned bases, in the spirit of functional maps, at a cost linear in the number of points. The paper tests it on PDE benchmarks, RNA segmentation and few-shot regression of sine curves. We studied the last of these.</p>
         <h3>The method in plain terms</h3>
@@ -110,11 +184,12 @@
             <p class="prose">The noise test compares only FuncAttn and Intention, and that pair passed its ordering and size checks on our run. Its noise-free margin is smaller on our checkpoints than in the figure, so checkpoints closer to the paper's could keep a larger margin under noise. We did not test that.</p>
           </div>
         </details>
+        </div></details>
       </section>
 
       <section class="half ours" aria-labelledby="ours-title">
         <p class="half-label">Our study</p>
-        <h2 id="ours-title">Gaussian noise on the context values</h2>
+        <details class="section-detail"><summary><h2 id="ours-title">Gaussian noise on the context values</h2></summary><div class="section-body">
         <details class="disclosure">
           <summary><h3>Setup: four values of K, five noise levels, 2,000 tasks each</h3></summary>
           <div class="disclosure-body">
@@ -182,68 +257,9 @@
             <p class="claim"><span data-claim="C20"></span> <span class="cid">C20</span></p>
           </div>
         </details>
+        </div></details>
       </section>
 
-      <section class="bench" id="bench" aria-labelledby="bench-title" tabindex="-1">
-        <p class="half-label">Our study, application</p>
-        <h2 id="bench-title">Case bench: any of the 8,000 evaluation tasks</h2>
-        <p class="claim"><span data-claim="C24"></span> <span class="cid">C24</span></p>
-        <form class="bench-controls" id="bench-form">
-          <div class="field">
-            <label for="bench-k">Context points, K</label>
-            <select id="bench-k">
-              <option value="5">5</option>
-              <option value="10">10</option>
-              <option value="20" selected>20</option>
-              <option value="40">40</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="bench-task">Task, 0 to 1999</label>
-            <div class="stepper">
-              <button type="button" class="btn" id="bench-prev" aria-label="Previous task">Previous</button>
-              <input id="bench-task" type="number" inputmode="numeric" min="0" max="1999" step="1" value="0">
-              <button type="button" class="btn" id="bench-next" aria-label="Next task">Next</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="bench-a">Compare</label>
-            <select id="bench-a"></select>
-          </div>
-          <div class="field">
-            <label for="bench-b">with another method</label>
-            <select id="bench-b"></select>
-          </div>
-        </form>
-        <p id="bench-status" class="bench-status" role="status" aria-live="polite"></p>
-        <div id="bench-error" class="error" hidden>
-          <p>This K's task file could not be loaded, so the bench is empty. The rest of the page does not depend on it.</p>
-          <button id="bench-retry" type="button" class="btn">Retry the task file</button>
-        </div>
-        <div class="bench-body">
-          <figure class="panel task">
-            <h3 id="case-title" class="fig-title">Task</h3>
-            <div id="case-plot" class="plot" role="img" aria-label="The selected task's true curve"></div>
-            <p id="case-curve" class="fig-note"></p>
-          </figure>
-          <div class="ladder-wrap">
-            <p class="scroll-hint" hidden>Scroll sideways to see every column</p>
-            <div class="scroll-region" role="region" aria-labelledby="ladder-caption" tabindex="0">
-              <table class="data ladder" id="ladder">
-                <caption id="ladder-caption">This task's mean squared error at each noise level</caption>
-                <thead><tr><th scope="col">Method</th><th scope="col">Noise 0</th><th scope="col">0.01</th><th scope="col">0.03</th><th scope="col">0.1</th><th scope="col">0.3</th></tr></thead>
-                <tbody id="ladder-body"></tbody>
-              </table>
-            </div>
-            <p id="compare-summary" class="compare-summary"></p>
-            <div class="export-row">
-              <button type="button" class="btn primary" id="export">Export this task as JSON</button>
-              <span id="export-status" class="export-status" role="status" aria-live="polite"></span>
-            </div>
-            <p class="fig-note">The export carries the package version, the data sha256, the claim ids and every value with its source. <code>website/tools/check_case_export.py</code> compares each value with the run's per-episode file.</p>
-          </div>
-        </div>
-      </section>
 
       <section class="refs" aria-labelledby="refs-title">
         <h2 id="refs-title">Methods, evidence and sources</h2>

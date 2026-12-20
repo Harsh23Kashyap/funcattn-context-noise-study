@@ -214,3 +214,23 @@ select { padding-right: 2rem; }
   .first { padding-block: 1.5rem 2rem; }
   table.data { min-width: 30rem; }
 }
+
+/* Keep the finding, its limits and the saved task before the longer reading. */
+.opening-action { margin-block: 1.25rem; }
+.opening-action .btn { gap: 1rem; }
+.opening-question { margin-block: 1rem; }
+.control-detail { margin-top: 1.5rem; }
+.control-detail .kicker { margin-top: 0.5rem; }
+.saved-detail { margin-top: 1rem; }
+.bench-provenance { margin-top: 1rem; }
+.section-detail > summary { display: flex; align-items: center; gap: 1rem; cursor: pointer; list-style: none; }
+.section-detail > summary::-webkit-details-marker { display: none; }
+.section-detail > summary::before { content: "+"; color: var(--accent); font-size: 1.5rem; flex: none; }
+.section-detail[open] > summary::before { content: "−"; }
+.section-detail > summary h2 { font-size: 1.5rem; }
+.section-body { padding-top: 1.5rem; }
+.section-body > h3 { margin: 2rem 0 0.5rem; }
+.section-body > h3:first-child { margin-top: 0; }
+.section-body > .disclosure { margin-top: 1.5rem; }
+.did, .half { padding-block: 2rem; }
+@media (max-width: 40rem) { h1 { font-size: 2.375rem; max-width: 18ch; } }
