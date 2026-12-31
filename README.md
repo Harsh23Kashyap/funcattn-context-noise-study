@@ -1,5 +1,7 @@
 # FuncAttn's lead when the context values carry noise
 
+[Study website](https://harsh23kashyap.github.io/funcattn-context-noise-study/)
+
 An independent study of "Functional Attention: From Pairwise Affinities to Functional Correspondences" (Xiao, Gao, Weber, Yang and Cremers, ICML 2026, arXiv 2605.31559v1). It is not affiliated with or endorsed by the authors. Built by Harsh Kashyap.
 
 ## The question
